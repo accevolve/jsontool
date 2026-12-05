@@ -28,13 +28,20 @@
     var hasLint = (typeof jsonlint !== 'undefined');
     var LS_KEY = 'jsontool:last';
 
-    var current_json = '';      // 供「转 XML」使用（保持原 jsonlint 解析）
-    var current_json_str = '';  // 「压缩」串（大整数保真）
-    var xml_flag = false, zip_flag = false;
+    var renderedInput;
+    var currentResult = null;
+    var outputMode = '';
 
-    function resetToggles() {
-      xml_flag = false; zip_flag = false;
-      $('.xml, .zip').removeClass('is-active');
+    function setOutputMode(mode) {
+      outputMode = mode;
+      $('.xml').toggleClass('is-active', mode === 'xml');
+      $('.zip').toggleClass('is-active', mode === 'zip');
+    }
+
+    function resetOutput(input) {
+      renderedInput = input;
+      currentResult = null;
+      setOutputMode('');
     }
 
     // ---- 空状态：清空后右侧不留白板，顺带传达「本地处理」隐私卖点 ----
@@ -65,8 +72,9 @@
 
     // ---- 核心渲染管线（复刻原逻辑 + 大整数保真 + 错误增强）----
     function render() {
-      resetToggles();
-      var content = String($src.val()).trim();
+      var input = getInput();
+      resetOutput(input);
+      var content = String(input).trim();
       if (content === '') { showEmpty(); return; }
 
       // XML → JSON（与原逻辑一致）
@@ -80,52 +88,72 @@
       }
 
       try {
-        if (hasLint) current_json = jsonlint.parse(content);   // 供转 XML（保持原行为）
-        else current_json = JSON.parse(content);
-        current_json_str = hasLossless                          // 压缩串：大整数保真
-          ? LosslessJSON.stringify(LosslessJSON.parse(content))
-          : JSON.stringify(current_json);
-        $target.html(new JSONFormat(content, 4).toString());    // 渲染：大整数保真
+        var json = hasLint ? jsonlint.parse(content) : JSON.parse(content);
+        var compact = hasLossless
+          ? LosslessJSON.stringify(LosslessJSON.parse(content)) : JSON.stringify(json);
+        $target.html(new JSONFormat(content, 4).toString());
+        currentResult = { json: json, compact: compact };
       } catch (e) {
         showError(content, e);
       }
     }
 
-    var renderDebounced = debounce(render, 200);
+    function renderCurrent() {
+      if (getInput() !== renderedInput) render();
+    }
+
+    var renderDebounced = debounce(renderCurrent, 200);
     var saveDebounced = debounce(save, 500);
-    function onInput() { renderDebounced(); saveDebounced(); }
+    function onInput() {
+      renderedInput = undefined;
+      currentResult = null;
+      renderDebounced();
+      saveDebounced();
+    }
+
+    function getCurrentResult() {
+      renderCurrent();
+      if (!currentResult && window.toastr) toastr.warning('当前输入没有可用的解析结果');
+      return currentResult;
+    }
 
     // ---- 现有按钮：复刻原行为 ----
     $('.zip').on('click', function (e) {
       e && e.preventDefault();
-      if (zip_flag) { render(); }
-      else { $target.text(current_json_str); zip_flag = true; $(this).addClass('is-active'); }
+      var result = getCurrentResult();
+      if (!result) return;
+      if (outputMode === 'zip') { render(); return; }
+      $target.text(result.compact);
+      setOutputMode('zip');
     });
 
     $('.xml').on('click', function (e) {
       e && e.preventDefault();
-      if (xml_flag) { render(); return; }
+      var result = getCurrentResult();
+      if (!result) return;
+      if (outputMode === 'xml') { render(); return; }
       try {
-        var result = $.json2xml(current_json);
-        $target.html('<textarea style="width:100%;height:100%;border:0;resize:none;">' + esc(result) + '</textarea>');
-        xml_flag = true; $(this).addClass('is-active');
+        var xml = $.json2xml(result.json);
+        $target.html('<textarea style="width:100%;height:100%;border:0;resize:none;">' + esc(xml) + '</textarea>');
+        setOutputMode('xml');
       } catch (e2) { if (window.toastr) toastr.error('转换失败'); }
     });
 
     if (typeof ClipboardJS !== 'undefined') {
+      $('.copy').on('click', renderCurrent);
       var clipboard = new ClipboardJS('.copy');
       clipboard.on('success', function (e) { if (window.toastr) { toastr.options.timeOut = 30; toastr.success('已复制'); } e.clearSelection(); });
       clipboard.on('error', function () { if (window.toastr) { toastr.options.timeOut = 30; toastr.error('复制失败'); } });
     }
 
-    $('.clear').on('click', function (e) { e && e.preventDefault(); $src.val(''); showEmpty(); save(); });
+    $('.clear').on('click', function (e) { e && e.preventDefault(); setInput(''); render(); save(); });
 
     // ---- 新增：文本转换按钮 ----
     function getInput() { return $src.val(); }
     function setInput(v) { $src.val(v); }
     // 满铺只读文本框：用于无法美化的纯文本结果（如转义串），不塌缩面板
     function showRaw(text) {
-      resetToggles();
+      resetOutput(getInput());
       $target.html('<textarea readonly style="width:100%;height:100%;border:0;resize:none;outline:none;font-family:monospace;"></textarea>');
       $target.find('textarea').val(text);
     }
@@ -139,8 +167,7 @@
       try {
         var out = fn(getInput());
         setInput(out); save();
-        if (String(out).trim() === '') showEmpty();
-        else if (isJSON(out)) render();
+        if (String(out).trim() === '' || isJSON(out)) render();
         else showRaw(out);
       } catch (e) {
         var info = (Core && Core.analyzeError) ? Core.analyzeError(getInput(), e) : { raw: (e && e.message) || e };
@@ -185,6 +212,7 @@
       if ($target[0] && $target[0].normalize) $target[0].normalize();
     }
     function doSearch(q) {
+      renderCurrent();
       clearHighlights();
       var root = $target[0];
       if (!q || !root) return;

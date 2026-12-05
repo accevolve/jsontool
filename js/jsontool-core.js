@@ -51,32 +51,32 @@
     });
   }
 
+  function getErrorPosition(message) {
+    // A parser may include source text before its diagnostic position.
+    var match = /\bat position (\d+)(?: \(line \d+ column \d+\))?$/i.exec(message);
+    return match ? parseInt(match[1], 10) : null;
+  }
+
   // ---- 错误定位与中文化：返回 {line, col, hint, raw, lineText, caret} ----
   function analyzeError(text, err) {
     var raw = (err && err.message) ? err.message : String(err);
     text = String(text);
-    var pos = null, line = null, col = null;
+    var pos = getErrorPosition(raw), line = null, col = null;
 
-    // 来源1：原生 JSON.parse「at position N」（旧版浏览器）→ 由 position 反算行列
-    var mPos = /position\s+(\d+)/i.exec(raw);
-    if (mPos) {
-      pos = parseInt(mPos[1], 10);
+    if (pos != null) {
       var before = text.slice(0, pos);
       line = (before.match(/\n/g) || []).length + 1;
       col = pos - before.lastIndexOf('\n'); // 1-based
-    }
-    // 来源2：jsonlint「Parse error on line N」/ 通用「line N」
-    if (line == null) {
-      var mLine = /line\s+(\d+)/i.exec(raw);
-      if (mLine) line = parseInt(mLine[1], 10);
-    }
-    // 列号：显式 column N；否则取 jsonlint 插入符「----^」的位置
-    if (col == null) {
-      var mCol = /column\s+(\d+)/i.exec(raw);
-      if (mCol) col = parseInt(mCol[1], 10);
-      else {
+    } else {
+      var mLint = /^(?:Parse|Lexical) error on line (\d+)[:.]/i.exec(raw);
+      var mLineCol = /\bat line (\d+) column (\d+)(?: of the JSON data)?$/i.exec(raw);
+      if (mLint) {
+        line = parseInt(mLint[1], 10);
         var mCaret = /\n([ \t\-]*)\^/.exec(raw);
         if (mCaret) col = mCaret[1].length + 1;
+      } else if (mLineCol) {
+        line = parseInt(mLineCol[1], 10);
+        col = parseInt(mLineCol[2], 10);
       }
     }
 
