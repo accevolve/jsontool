@@ -1,0 +1,42 @@
+courses/debug/index.html
+  h_67d0be718c333f 32,43,46-47,126,153-154,162-164,189
+courses/debug/unexpected-end-of-json-input.html
+  h_67d0be718c333f 1-439
+courses/debug/unexpected-token.html
+  h_67d0be718c333f 34,495,577,602
+css/base.v3.css
+  h_67d0be718c333f 121-126,161,163,226
+index.html
+  h_67d0be718c333f 106,131,168,231,264
+json-compress.html
+  h_67d0be718c333f 47,70,105,151,155
+json-format.html
+  h_67d0be718c333f 5-6,16,100,123,150,184,222,229
+json-parse.html
+  h_67d0be718c333f 99,122,149,208,212
+json-to-xml.html
+  h_67d0be718c333f 47,70,97,143,147
+json-validate.html
+  h_67d0be718c333f 79,102,129,185,188,192
+sitemap-page.html
+  h_67d0be718c333f 7,26,51,66,99
+sitemap.xml
+  h_67d0be718c333f 5,11,17,23,29,35,41,143,149-155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "baf9617cbd5493c9de439ae8e1e1ebd49846a179",
+  "prompts": {},
+  "humans": {
+    "h_67d0be718c333f": {
+      "author": "accevolve <accevolve@163.com>"
+    }
+  },
+  "trace_turns": {
+    "t_398474a325365e": 22,
+    "t_5114fffce859fa": 23,
+    "t_ab262d3df561c8": 22,
+    "t_f8960a50d44dad": 23
+  }
+}
