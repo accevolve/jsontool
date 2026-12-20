@@ -118,7 +118,12 @@ body{
 .jt-search input:focus{ border-color:#9aa4af; box-shadow:0 0 0 3px rgba(31,41,55,.10); }
 .jt-search input::placeholder{ color:#b3bcc6; }
 
-/* ---- 主工作区：输入 / 输出细节 ---- */
+/* ---- 主工作区：清除浮动并保持桌面端左右两栏等高 ---- */
+main.row-fluid::after{ content:""; display:table; clear:both; }
+@media (min-width: 992px) {
+  .jt-results{ height:calc(100vh - 100px); display:flex; flex-direction:column; }
+  .jt-results #json-target{ flex:1; min-height:0; height:auto !important; }
+}
 #json-src{ font-size:13px; color:#374151; caret-color:#1f2937; }
 #json-src::placeholder{ color:#b7c0ca; }
 /* 显式白底：main 两列为浮动、其下方 .seo-content 的浅灰底会透过透明面板显色，此处切断 */
@@ -153,8 +158,9 @@ body{
 
 /* ---- SEO 内容区：限宽居中 + 标题层级 ---- */
 .seo-content{
+    clear:both;
     background:#fafbfc; border-top:1px solid #eef1f4;
-    padding:52px 28px 72px; font-size:14px; color:#57606a; line-height:1.9;
+    padding:48px 28px 64px; font-size:14px; color:#57606a; line-height:1.9;
 }
 .seo-inner{ max-width:860px; margin:0 auto; }
 .seo-content h1{ font-size:21px; color:#111827; font-weight:600; margin:0 0 18px; }
@@ -217,4 +223,5 @@ body{
   /* SEO 内容区收窄 */
   .seo-content { padding: 36px 18px 56px; }
   .seo-content h1 { font-size: 19px; }
+  .float_footer { line-height: 1.9; padding: 10px 14px; }
 }

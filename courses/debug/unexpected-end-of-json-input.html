@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Unexpected end of JSON input报错：原因与修复</title>
+
+  <meta name="dateUpdate" content="2026-12-20" />
+  <meta name="description" content="JSON解析报错Unexpected end of JSON input怎么解决？覆盖fetch空响应、HTTP 204、response.json()报错、响应体截断、no-cors、括号或字符串未闭合（Unterminated string）等原因，并给出可复制的排查与修复代码。" />
+  <meta name="keywords" content="Unexpected end of JSON input,Failed to execute json on Response,JSON解析报错,Unterminated string in JSON,JSON截断,JSON空响应,JSON.parse报错" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <meta name="MobileOptimized" content="width" />
+  <meta name="HandheldFriendly" content="true" />
+  <meta name="baidu-site-verification" content="code-K26efHPQnS" />
+  <link rel="canonical" href="https://jsontool.cn/courses/debug/unexpected-end-of-json-input" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Unexpected end of JSON input报错：原因与修复" />
+  <meta property="og:description" content="覆盖fetch空响应、HTTP 204、no-cors、响应截断、未闭合括号与Unterminated string等原因，提供可复制的排查与修复代码。" />
+  <meta property="og:url" content="https://jsontool.cn/courses/debug/unexpected-end-of-json-input" />
+  <meta property="og:site_name" content="JsonTool.cn" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://jsontool.cn/img/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-12-20" />
+  <meta property="article:modified_time" content="2026-12-20" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://jsontool.cn/img/og-cover.png" />
+
+  <link rel="shortcut icon" href="/img/favicon.ico" />
+  <link rel="bookmark" href="/img/favicon.ico" type="image/x-icon" />
+
+  <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css" />
+  <link rel="stylesheet" type="text/css" href="/css/base.v3.css?v=8" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Unexpected end of JSON input报错：原因、排查与修复",
+    "description": "JSON解析报错Unexpected end of JSON input怎么解决？覆盖fetch空响应、HTTP 204、response.json()报错、响应体截断、no-cors、括号或字符串未闭合（Unterminated string）等原因，并给出可复制的排查与修复代码。",
+    "inLanguage": "zh-CN",
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "mainEntityOfPage": "https://jsontool.cn/courses/debug/unexpected-end-of-json-input",
+    "author": {"@type": "Organization", "name": "JsonTool.cn", "url": "https://jsontool.cn/"},
+    "publisher": {"@type": "Organization", "name": "JsonTool.cn", "logo": {"@type": "ImageObject", "url": "https://jsontool.cn/img/logo.png"}}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://jsontool.cn/"},
+      {"@type": "ListItem", "position": 2, "name": "JSON教程", "item": "https://jsontool.cn/courses/"},
+      {"@type": "ListItem", "position": 3, "name": "错误排查", "item": "https://jsontool.cn/courses/debug/"},
+      {"@type": "ListItem", "position": 4, "name": "Unexpected end of JSON input", "item": "https://jsontool.cn/courses/debug/unexpected-end-of-json-input"}
+    ]
+  }
+  </script>
+
+  <style>
+    .article-wrap{max-width:1180px;margin:0 auto;padding:24px 15px 48px;}
+    .breadcrumb-nav{font-size:12px;color:#98a2ad;margin:4px 0 18px;}
+    .breadcrumb-nav a{color:#6b7480;}
+    .breadcrumb-nav a:hover{color:#111827;}
+    .breadcrumb-nav .sep{margin:0 6px;color:#c3cad3;}
+
+    .article-content{font-size:15px;line-height:1.9;color:#374151;}
+    .article-content h1{font-size:28px;line-height:1.35;color:#1f2937;margin:0 0 10px;font-weight:700;letter-spacing:.2px;}
+    .article-content h2{font-size:21px;line-height:1.45;color:#1f2937;margin:36px 0 14px;padding-top:10px;border-top:1px solid #eef1f4;font-weight:700;}
+    .article-content h3{font-size:17px;line-height:1.5;color:#1f2937;margin:24px 0 10px;font-weight:600;}
+    .article-content p{margin:0 0 14px;}
+    .article-content ul,.article-content ol{margin:0 0 16px;padding-left:22px;}
+    .article-content li{margin:5px 0;}
+    .article-content a{display:inline;color:#1f2937;text-decoration:underline;text-underline-offset:2px;}
+    .article-content a:hover{color:#000;}
+    .article-content strong{color:#1f2937;}
+    .article-content code{font-size:.92em;color:#1f2937;background:#f3f4f6;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere;}
+    .article-content pre{margin:0 0 18px;padding:16px 18px;background:#1f2937;color:#e5e7eb;border:0;border-radius:10px;overflow-x:auto;line-height:1.65;font-size:13px;word-break:normal;overflow-wrap:normal;}
+    .article-content pre code{display:block;padding:0;background:none;color:inherit;border-radius:0;font-size:inherit;white-space:pre;word-break:normal;overflow-wrap:normal;}
+    .table-wrap{margin:0 0 18px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+    .article-content table{width:100%;min-width:620px;border-collapse:collapse;font-size:14px;line-height:1.7;}
+    .article-content th,.article-content td{border:1px solid #e5e7eb;padding:9px 11px;text-align:left;vertical-align:top;}
+    .article-content th{background:#f8fafc;color:#1f2937;font-weight:600;white-space:nowrap;}
+    .article-content tr:nth-child(even) td{background:#fcfcfd;}
+    .table-note{font-size:12px;color:#98a2ad;margin:-8px 0 18px;}
+
+    .article-meta{font-size:12px;color:#98a2ad;margin:0 0 18px;}
+    .article-lead{font-size:16px;line-height:1.85;color:#374151;margin:0 0 14px;}
+    .quick-check{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin:0 0 20px;}
+    .quick-check h2{margin:0 0 10px;padding:0;border:0;font-size:18px;}
+    .quick-check table{min-width:0;}
+    .fix-box{background:#fff8e6;border:1px solid #f3d18b;border-radius:12px;padding:16px 18px;margin:0 0 20px;}
+    .fix-box h2{margin:0 0 10px;padding:0;border:0;font-size:18px;}
+    .fix-box ol{margin:0 0 12px;padding-left:22px;}
+    .trust-note{font-size:13px;line-height:1.8;color:#6b7480;background:#f8fafc;border-radius:8px;padding:10px 14px;margin:0 0 24px;}
+    .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0;}
+    .cta-btn{display:inline-block;padding:9px 16px;border-radius:8px;background:#1f2937;color:#fff!important;text-decoration:none!important;font-weight:600;font-size:14px;line-height:1.4;}
+    .cta-btn:hover{background:#111827;color:#fff!important;}
+    .cta-btn.secondary{background:#fff;color:#1f2937!important;border:1px solid #d1d5db;}
+    .cta-btn.secondary:hover{background:#f3f4f6;color:#111827!important;}
+
+    .article-sidebar{padding-top:4px;}
+    .side-card{background:#fafbfc;border:1px solid #eef1f4;border-radius:10px;padding:14px 16px;margin-bottom:16px;}
+    .side-title{font-size:14px;font-weight:700;color:#1f2937;margin:0 0 8px;}
+    .side-card ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.8;}
+    .side-card li{margin:3px 0;}
+    .side-card a{display:inline;color:#4b5563;}
+    .side-card a:hover{color:#111827;text-decoration:underline;}
+    .side-card .current{color:#1f2937;font-weight:600;}
+    .side-cta p{margin:0 0 10px;font-size:13px;line-height:1.8;color:#6b7480;}
+    .side-cta .cta-btn{width:100%;text-align:center;padding:8px 12px;}
+
+    .faq-item{border-top:1px solid #eef1f4;padding:14px 0 2px;}
+    .faq-item h3{margin:0 0 6px;font-size:16px;}
+    .faq-item p{margin:0 0 10px;}
+    .related-list{padding-left:22px;}
+    .related-list li{margin:6px 0;}
+
+    @media (max-width:991px){
+      .article-wrap{padding-top:18px;}
+      .article-content{font-size:15px;}
+      .article-content h1{font-size:24px;}
+      .article-content h2{font-size:19px;}
+      .article-content pre{font-size:12px;padding:14px;}
+      .article-sidebar{margin-top:8px;}
+      .side-card{padding:12px 14px;}
+    }
+    @media (max-width:767px){
+      .article-content table{min-width:560px;font-size:13px;}
+      .cta-row{flex-direction:column;align-items:flex-start;}
+      .cta-btn{width:100%;text-align:center;}
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-default navbar-fixed-top">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" aria-controls="navbar" aria-expanded="false">
+          <span class="sr-only">切换导航</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="/"><span class="brand-mark">{<i>:</i>}</span>Jsontool.cn</a>
+      </div>
+      <div id="navbar" class="collapse navbar-collapse navbar-right">
+        <ul class="nav navbar-nav">
+          <li><a href="/">首页</a></li>
+          <li><a href="/courses/">教程</a></li>
+          <li><a href="mailto:jsontool@163.com">投诉/建议</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb-nav" aria-label="面包屑">
+      <a href="/">首页</a><span class="sep">/</span><a href="/courses/">JSON教程</a><span class="sep">/</span><a href="/courses/debug/">错误排查</a><span class="sep">/</span><span>Unexpected end of JSON input</span>
+    </nav>
+
+    <div class="row">
+      <article class="col-md-9 article-content">
+        <h1>Unexpected end of JSON input报错：原因、排查与修复</h1>
+        <p class="article-meta">最后更新：2026年12月20日 · 覆盖V8/Chrome、Node.js与Firefox同类报错</p>
+
+        <p class="article-lead"><code>Unexpected end of JSON input</code>的意思很直白：解析器还没读到完整的JSON结构，输入就已经结束了。最常见的情况不是JSON写错了某个字符，而是<strong>根本没拿到响应体（空字符串）</strong>，或者<strong>文本在传输与写入过程中被截断</strong>。</p>
+
+        <p>本文覆盖：<code>SyntaxError: Unexpected end of JSON input</code>、<code>Failed to execute 'json' on 'Response': Unexpected end of JSON input</code>、<code>JSON.parse: unexpected end of data</code>，以及同样由未闭合引发的<code>Unterminated string in JSON</code>和<code>Expected ',' or ']' after array element</code>。</p>
+
+        <div class="quick-check">
+          <h2>30秒判断原因</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>现场特征</th><th>大概率原因</th><th>第一步动作</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>fetch</code>调<code>res.json()</code>报错，状态码204或响应体0字节</td><td>接口返回空响应体（0字节）或HTTP 204 No Content（注意与合法JSON字符串<code>""</code>区分）</td><td>先按协议区分允许无正文的204与意外空响应，改用<code>res.text()</code>检查</td></tr>
+                <tr><td>浏览器Network能看到数据，但JS里<code>res.status === 0</code></td><td><code>fetch</code>配置了<code>mode: 'no-cors'</code>拿到opaque空响应</td><td>去掉<code>no-cors</code>，改由服务端或代理配置CORS</td></tr>
+                <tr><td>字符串很长，结尾停在某个字段或数字中间</td><td>网关超时、响应体积超限或文件未写完导致截断</td><td>先核对响应状态、<code>raw.length</code>与传输是否中断，再在本地用脱敏样本查末尾片段</td></tr>
+                <tr><td>手写或拼接的JSON，最后缺少<code>}</code>或<code>]</code></td><td>括号、引号未成对闭合</td><td>粘贴到校验工具定位末尾行并补齐闭合符</td></tr>
+                <tr><td><code>JSON.parse(localStorage.getItem(...))</code>报错</td><td>本地存储里写入了空字符串<code>""</code></td><td>先判断<code>raw &amp;&amp; raw.trim()</code>再解析</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="fix-box">
+          <h2>最快定位与检查</h2>
+          <ol>
+            <li>不要直接改JSON，先检查响应状态码、<code>Content-Type</code>与文本长度：<code>console.log(res.status, res.headers.get('content-type'), raw.length)</code>。</li>
+            <li>如果读取到的文本为空（<code>raw.length === 0</code>），先检查响应类型（<code>res.type</code>）、请求方法和状态码：跨域请求得到<code>opaque</code>响应时脚本无法读取正文，仅含UTF-8 BOM的响应解码后也可能为空文本；随后在Network面板核实实际传输量，确认是否为204、异常空体或跨域限制，而非JSON语法问题。</li>
+            <li>如果文本非空但疑似残缺，可在本地用已脱敏样本检查末尾字符，或粘贴到<a href="/json-validate">JSON校验工具</a>查看停在何处，切勿把生产响应原文直接写入线上日志。</li>
+          </ol>
+          <div class="cta-row">
+            <a class="cta-btn" href="/json-validate">粘贴检查完整度 →</a>
+            <a class="cta-btn secondary" href="/json-format">打开JSON格式化 →</a>
+          </div>
+        </div>
+
+        <p class="trust-note">本站校验、格式化与修复均在浏览器本地执行，不上传输入内容。若数据已被服务端截断，切勿直接依赖一键修复补齐括号，否则会掩盖丢失的业务字段。</p>
+
+        <h2 id="variants">不同浏览器的同类报错文案</h2>
+        <p>只要本质是“输入提前结束”，Chrome、Firefox、Safari报出的文字不同，但排查步骤完全一致。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>运行环境</th><th>典型报错信息</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Chrome / Edge / Node.js（V8）</td><td><code>SyntaxError: Unexpected end of JSON input</code></td></tr>
+              <tr><td>浏览器<code>fetch</code>调用<code>response.json()</code></td><td><code>SyntaxError: Failed to execute 'json' on 'Response': Unexpected end of JSON input</code></td></tr>
+              <tr><td>Firefox（SpiderMonkey）</td><td><code>SyntaxError: JSON.parse: unexpected end of data at line 1 column 1 of the JSON data</code></td></tr>
+              <tr><td>Safari（JavaScriptCore）</td><td><code>SyntaxError: JSON Parse error: Unexpected EOF</code></td></tr>
+              <tr><td>字符串未闭合（较新V8）</td><td><code>SyntaxError: Unterminated string in JSON at position ...</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="causes">五种最高频原因与修复</h2>
+
+        <h3>1. 接口返回空响应体或HTTP 204，前端直接调用<code>res.json()</code></h3>
+        <p>这是前端出现<code>Failed to execute 'json' on 'Response': Unexpected end of JSON input</code>的头号原因。删除接口、登出接口常返回<code>204 No Content</code>（协议约定无正文），调用<code>await res.json()</code>必然报错。但也要避免把<strong>所有</strong>HTTP 200空响应静默当成<code>null</code>——若接口约定必须返回JSON却返回了0字节空体，静默放行反而会掩盖服务端故障。</p>
+        <p>错误写法：</p>
+        <pre><code>const res = await fetch('/api/orders/1001', { method: 'DELETE' });
+const data = await res.json(); // 服务端返回 204 无正文时直接抛错</code></pre>
+        <p>推荐写法（显式区分协议允许的无正文状态与异常空响应，且不在异常中泄露响应原文）：</p>
+        <pre><code>async function fetchJsonSafe(url, options = {}, { allowEmpty = false } = {}) {
+  const res = await fetch(url, options);
+  const method = (options.method || (typeof Request !== 'undefined' && url instanceof Request ? url.method : 'GET')).toUpperCase();
+
+  if (!res.ok) {
+    throw new Error(`HTTP请求失败（状态码 ${res.status}）`);
+  }
+  if (res.status === 204 || res.status === 205 || method === 'HEAD') {
+    return null;
+  }
+
+  const raw = await res.text();
+  if (!raw.trim()) {
+    if (allowEmpty) return null;
+    throw new Error(`HTTP ${res.status} 返回空响应体`);
+  }
+
+  try {
+    return JSON.parse(raw);
+  } catch {
+    throw new Error(`响应不是有效JSON（状态码 ${res.status}，长度 ${raw.length}）`);
+  }
+}</code></pre>
+        <p>注意区分三者：0字节空响应体不是JSON；两个双引号<code>""</code>是合法JSON字符串；字面量<code>null</code>解析后得到<code>null</code>。若调用方需要区分“204无正文”和“接口明确返回JSON <code>null</code>”，可改为返回<code>{ hasBody, data }</code>结构。此外，生产异常只记录状态码、错误类别与长度，避免把可能含令牌或隐私数据的响应正文（或带输入片段的原生解析器错误）带入线上日志。</p>
+
+        <h3>2. 跨域<code>fetch</code>设置了<code>mode: 'no-cors'</code></h3>
+        <p>很多开发者遇到跨域报错时，会尝试在<code>fetch</code>参数里加上<code>mode: 'no-cors'</code>。同源请求下它仍能读到正文，但在<strong>跨域请求</strong>下浏览器会返回一个<strong>opaque（不透明）响应</strong>——它的<code>res.status</code>是<code>0</code>，脚本无法读取响应正文（<code>res.text()</code>返回空文本），随后调用<code>res.json()</code>就会直接抛出<code>Unexpected end of JSON input</code>。</p>
+        <p>排查方式：打印<code>res.type</code>与<code>res.status</code>。若<code>res.type === 'opaque'</code>，立刻移除<code>mode: 'no-cors'</code>，改由后端返回正确的<code>Access-Control-Allow-Origin</code>响应头，或在本地开发服务器/Nginx配置反向代理。</p>
+
+        <h3>3. 响应体或本地文件被中途截断</h3>
+        <p>当文本确实以<code>{</code>或<code>[</code>开头，但在中途突然终止，例如：</p>
+        <pre><code>{"code":200,"list":[{"id":1,"name":"无线键盘"},{"id":2,"name":"显示</code></pre>
+        <p>常见根因包括：</p>
+        <ul>
+          <li><strong>反向代理或网关超时/限流</strong>：Nginx<code>proxy_read_timeout</code>过短，或超过缓冲区/响应体大小限制。</li>
+          <li><strong>后端异常中断</strong>：流式输出JSON到一半抛出未捕获异常，连接提前关闭。</li>
+          <li><strong>日志或配置文件未写完</strong>：并发写同一个JSON文件没有加锁，或进程异常退出留下半截文件。</li>
+          <li><strong>日志采集截断</strong>：从终端或日志平台复制JSON时，超过单行长度上限被自动截断。</li>
+        </ul>
+        <p>排查方法：先区分“网络读取中断”与“已完整读完但JSON不完整”。注意<code>Content-Length</code>统计的是传输层字节数（且受gzip/br压缩或分块传输影响），而<code>raw.length</code>是JS字符串的UTF-16码元数，含中文或压缩响应时两者不能直接画等号。建议先在Network面板确认传输状态正常（无<code>ERR_INCOMPLETE_CHUNKED_ENCODING</code>等错误）并对比可比的字节大小，排查日志默认只记录状态码、<code>Content-Type</code>和长度：</p>
+        <pre><code>console.log({
+  status: res.status,
+  contentType: res.headers.get('content-type'),
+  contentLength: res.headers.get('content-length'),
+  textLength: raw.length,
+  utf8Bytes: new TextEncoder().encode(raw).length
+});
+// 仅在本地开发环境使用已脱敏样本时，再临时查看首尾字符定位截断位置</code></pre>
+        <p>如果确认末尾停在字段中间，说明数据本身已经丢失，必须修复接口或文件写入方，不能在前端强行补齐括号。</p>
+
+        <h3>4. 漏写闭合括号或引号（含<code>Unterminated string in JSON</code>）</h3>
+        <p>手工修改配置（如<code>package.json</code>、<code>tsconfig.json</code>）或拼接字符串时，常漏掉末尾的<code>}</code>、<code>]</code>或双引号<code>"</code>。同一类未闭合问题，随引擎版本和截断位置不同，报出的文案也会有差异（以下示例基于Node.js 22 / Chrome V8实测）：</p>
+        <pre><code>// 在元素后缺少闭合 ] → Expected ',' or ']' after array element in JSON
+[1,2
+
+// 在逗号后提前结束 → Unexpected end of JSON input
+[1,2,
+
+// 缺少闭合 } → Expected ',' or '}' after property value in JSON
+{"a":1
+
+// 字符串未闭合 → Unterminated string in JSON
+{"a":"hi</code></pre>
+        <p>不同浏览器和校验器对文件末尾（EOF）的提示文案不同，例如本站<a href="/json-validate">JSON校验工具</a>基于JSONLint定位末尾错误，文案与V8不同，但都能标出出错行列，方便按层级成对核对括号与引号。</p>
+
+        <h3>5. 读取<code>localStorage</code>或环境变量得到空字符串<code>""</code></h3>
+        <p>一个容易混淆的细节：在JavaScript里，<code>JSON.parse(null)</code>不会报错，会直接返回<code>null</code>；但传入0字节空字符串<code>""</code>或纯空白<code>"   "</code>时，<code>JSON.parse</code>一定会报<code>Unexpected end of JSON input</code>（注意与带双引号的合法JSON空字符串<code>"\"\""</code>区分）。</p>
+        <pre><code>const raw = localStorage.getItem('user_prefs');
+let prefs = {};
+if (raw &amp;&amp; raw.trim()) {
+  try {
+    prefs = JSON.parse(raw);
+  } catch (err) {
+    console.warn('本地缓存JSON无效，已回退默认配置', { errorName: err.name, length: raw.length });
+  }
+}</code></pre>
+
+        <h2 id="compare">与<code>Unexpected token</code>的区别</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>报错信息</th><th>核心含义</th><th>典型原因</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Unexpected end of JSON input</code></td>
+                <td>输入提前结束，没看到完整闭合</td>
+                <td>空响应、HTTP 204、<code>no-cors</code>、响应/文件截断、缺少末尾<code>}</code>/<code>]</code>/<code>"</code></td>
+              </tr>
+              <tr>
+                <td><code>Unexpected token ...</code></td>
+                <td>在某个位置读到了不符合JSON语法的字符</td>
+                <td>接口返回HTML（<code>&lt;</code>）、传入<code>undefined</code>、单引号、尾随逗号、注释、BOM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>如果你的报错包含<code>&lt;</code>、<code>o</code>、<code>u</code>、单引号或具体非法字符，请查看<a href="/courses/debug/unexpected-token">Unexpected token报错排查指南</a>。</p>
+
+        <h2 id="node-safe">Node.js读JSON文件的安全排查模板</h2>
+        <pre><code>import { readFileSync } from 'node:fs';
+
+function readJsonFile(filePath) {
+  const raw = readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '');
+  if (!raw.trim()) {
+    throw new Error(`JSON文件为空: ${filePath}`);
+  }
+  try {
+    return JSON.parse(raw);
+  } catch (err) {
+    // 不直接透传原生 err.message，避免高版本 V8 把文件内容片段带入生产日志
+    throw new Error(`JSON解析失败 (${filePath}, 类型 ${err.name}, 长度 ${raw.length})`);
+  }
+}</code></pre>
+
+        <h2 id="faq">常见问题</h2>
+
+        <div class="faq-item">
+          <h3>为什么接口返回HTTP 200还是报<code>Unexpected end of JSON input</code>？</h3>
+          <p>HTTP 200只代表请求成功，不保证响应体非空。很多后端在空结果或无返回值的写操作里只返回状态码200、Body为空字符串，调用<code>res.json()</code>就会直接失败。必须先<code>await res.text()</code>判断非空再解析。</p>
+        </div>
+        <div class="faq-item">
+          <h3>为什么用<code>JSON.parse(localStorage.getItem('k'))</code>有时报错、有时不报？</h3>
+          <p>键不存在时<code>getItem</code>返回<code>null</code>，<code>JSON.parse(null)</code>返回<code>null</code>不报错；一旦曾经写入过空字符串<code>""</code>或被截断的脏数据，<code>JSON.parse("")</code>就会立即触发<code>Unexpected end of JSON input</code>。</p>
+        </div>
+        <div class="faq-item">
+          <h3>被截断的JSON能用一键修复还原吗？</h3>
+          <p>只能把语法括号补全为可解析结构，用于临时查看已收到的前半段字段；已经被截断丢失的后半段数据无法凭空恢复。线上接口截断必须排查超时、网关限制或后端异常。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Firefox报<code>unexpected end of data at line 1 column 1</code>也是同样问题吗？</h3>
+          <p>是的。第1行第1列就遇到结束符，几乎可以确定传入的是空字符串或纯空白文本，按上文的空响应与<code>no-cors</code>步骤排查即可。</p>
+        </div>
+
+        <h2 id="related">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="/courses/debug/">JSON错误排查专题</a>：按报错类型查看全部排查指南。</li>
+          <li><a href="/courses/debug/unexpected-token">Unexpected token报错排查</a>：处理HTML响应、单引号、尾随逗号与BOM报错。</li>
+          <li>在<a href="/json-validate">JSON校验工具</a>中粘贴疑似残缺的JSON，定位具体行列。</li>
+          <li><a href="/json-format">JSON格式化工具</a>：格式化展开结构、排查层级括号配对。</li>
+          <li><a href="/courses/beginner/json-parse-error">JSON解析错误处理与常见问题</a>：系统梳理常见解析失败原因。</li>
+        </ul>
+      </article>
+
+      <aside class="col-md-3 article-sidebar">
+        <div class="side-card">
+          <div class="side-title">相关工具</div>
+          <ul>
+            <li><a href="/json-validate">JSON校验</a></li>
+            <li><a href="/json-format">JSON格式化</a></li>
+            <li><a href="/json-parse">JSON解析</a></li>
+            <li><a href="/json-compress">JSON压缩</a></li>
+            <li><a href="/json-to-xml">JSON转XML</a></li>
+          </ul>
+        </div>
+        <div class="side-card">
+          <div class="side-title">错误排查</div>
+          <ul>
+            <li><a href="/courses/debug/">错误排查专题</a></li>
+            <li><a href="/courses/debug/unexpected-token">Unexpected token</a></li>
+            <li class="current">Unexpected end of JSON input</li>
+            <li><a href="/courses/beginner/json-parse-error">JSON解析错误处理</a></li>
+            <li><a href="/courses/beginner/json-syntax">JSON语法基础</a></li>
+          </ul>
+        </div>
+        <div class="side-card side-cta">
+          <div class="side-title">怀疑JSON被截断？</div>
+          <p>把拿到的原始文本粘贴进校验工具，快速确认缺失闭合的位置。</p>
+          <a class="cta-btn" href="/json-validate">立即校验</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="float_footer">
+    <div id="copyright">
+      &copy; 2021<script>new Date().getFullYear()>2021&&document.write("-"+new Date().getFullYear());</script> <a href="/">JsonTool.cn</a>
+      <span class="foot-links">
+        <a href="/json-format">JSON格式化</a> ·
+        <a href="/json-parse">JSON解析</a> ·
+        <a href="/json-validate">JSON校验</a> ·
+        <a href="/json-compress">JSON压缩</a> ·
+        <a href="/json-to-xml">JSON转XML</a> ·
+        <a href="/courses/">JSON教程</a> ·
+        <a href="/sitemap-page">站点地图</a>
+      </span>
+      <a class="beian-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">浙ICP备2026052185号-1</a> <a class="beian-link gongan-beian" href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020038" target="_blank" rel="noopener nofollow noreferrer"><img src="/img/police-beian.png" alt="公安备案图标" />浙公网安备33011002020038号</a>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var toggle=document.querySelector('.navbar-toggle');
+      var nav=document.getElementById('navbar');
+      if(!toggle||!nav)return;
+      toggle.addEventListener('click',function(){
+        var open=nav.classList.toggle('in');
+        toggle.setAttribute('aria-expanded',open?'true':'false');
+        toggle.classList.toggle('collapsed',!open);
+      });
+    })();
+  </script>
+  <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+  <script>if(window.LA){LA.init({id:"3QI5NUMVM8jytlw7",ck:"3QI5NUMVM8jytlw7"})}</script>
+</body>
+</html>

@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <title>JSON在线格式化工具－美化与校验｜JsonTool.cn</title>
+  <title>JSON格式化 - 在线美化与校验 | JsonTool.cn</title>
+  <meta name="dateUpdate" content="2026-12-20" />
 
   <meta name="description" content="免费在线JSON格式化工具，支持自动缩进、语法高亮、节点折叠、压缩和错误提示。格式化与压缩时保留大整数原始数字，数据仅在浏览器本地处理，不会上传服务器。" />
   <meta name="keywords" content="json格式化,json在线格式化,json格式化工具,在线json格式化,json美化,json校验,json压缩" />
@@ -12,7 +13,7 @@
   <link rel="canonical" href="https://jsontool.cn/json-format" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="JSON在线格式化工具－美化与校验｜JsonTool.cn" />
+  <meta property="og:title" content="JSON格式化 - 在线美化与校验 | JsonTool.cn" />
   <meta property="og:description" content="免费在线JSON格式化工具，支持自动缩进、语法高亮、节点折叠、压缩和错误提示。格式化与压缩时保留大整数原始数字，数据仅在浏览器本地处理，不会上传服务器。" />
   <meta property="og:url" content="https://jsontool.cn/json-format" />
   <meta property="og:site_name" content="JsonTool.cn" />
@@ -96,7 +97,7 @@
   <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css" />
   <link rel="stylesheet" type="text/css" href="/css/font-awesome.min.css" />
   <link rel="stylesheet" type="text/css" href="/css/toastr.min.css" />
-  <link rel="stylesheet" type="text/css" href="css/base.v3.css?v=7" />
+  <link rel="stylesheet" type="text/css" href="/css/base.v3.css?v=8" />
 
   <script src="/js/vendor/jquery.min.js"></script>
   <script src="/js/vendor/clipboard.min.js"></script>
@@ -119,7 +120,7 @@
   </script>
 </head>
 
-<body style="overflow:hidden;">
+<body>
   <nav class="navbar navbar-default navbar-fixed-top">
     <div class="container-fluid">
       <div class="navbar-header">
@@ -146,7 +147,7 @@
     <div class="col-md-5" style="padding:0;">
       <textarea id="json-src" placeholder="在此粘贴需要格式化的JSON数据…" class="form-control" style="padding:20px;border:0;border-right:solid 1px #e8ebee;border-radius:0;resize:none;outline:none;height:calc(100vh - 100px);">{"name":"JsonTool","items":[1,2],"ok":true}</textarea>
     </div>
-    <div class="col-md-7" style="padding:0;">
+    <div class="col-md-7 jt-results" style="padding:0;">
                   <div class="jt-toolbar">
         <button type="button" class="jt-btn copy" data-clipboard-target="#json-target" aria-label="复制"><i class="fa fa-copy"></i><span>复制</span></button>
         <button type="button" class="jt-btn repair" aria-label="一键修复"><i class="fa fa-magic"></i><span>修复</span></button>
@@ -180,7 +181,7 @@
 
 <section class="seo-content">
   <div class="seo-inner">
-  <h1>JSON在线格式化工具</h1>
+  <h1>JSON格式化在线工具</h1>
   <p>将接口返回的JSON字符串粘贴到输入框，即可自动缩进、换行并高亮显示。这个<strong>JSON格式化工具</strong>适合查看嵌套对象、检查配置文件和整理接口响应，也支持语法校验、节点折叠与压缩。</p>
 
   <h2>什么是JSON格式化？</h2>
@@ -218,14 +219,14 @@
     <dt>JSON数据会上传到服务器吗？</dt>
     <dd>JSON格式化、校验与压缩在浏览器本地执行，不会将输入的数据上传到服务器。</dd>
   </dl>
-  <p>如果报错是 <code>Unexpected token</code>，可以查看<a href="/courses/debug/unexpected-token">Unexpected token 报错排查指南</a>，按报错关键字定位原因。</p>
+  <p>如果报错是 <code>Unexpected token</code>，可以查看<a href="/courses/debug/unexpected-token">Unexpected token 报错排查指南</a>；如果是 <code>Unexpected end of JSON input</code>，可查看<a href="/courses/debug/unexpected-end-of-json-input">截断与空响应排查指南</a>。</p>
 
   <h2>相关工具</h2>
   <p>需要查看解析说明或学习JSON语法，可访问<a href="/json-parse">JSON解析工具</a>、<a href="/courses/">JSON入门教程</a>，或返回<a href="/">JSON在线工具首页</a>。</p>
   </div>
 </section>
 
-<footer class="fixed_footer">
+<footer class="float_footer">
     <div id="copyright">
         &copy; 2021<script>new Date().getFullYear()>2021&&document.write("-"+new Date().getFullYear());</script> <a href="/">JsonTool.cn</a>
         <span class="foot-links">

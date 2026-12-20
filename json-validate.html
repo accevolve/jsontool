@@ -76,7 +76,7 @@
   <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css" />
   <link rel="stylesheet" type="text/css" href="/css/font-awesome.min.css" />
   <link rel="stylesheet" type="text/css" href="/css/toastr.min.css" />
-  <link rel="stylesheet" type="text/css" href="css/base.v3.css?v=7" />
+  <link rel="stylesheet" type="text/css" href="/css/base.v3.css?v=8" />
 
   <script src="/js/vendor/jquery.min.js"></script>
   <script src="/js/vendor/clipboard.min.js"></script>
@@ -99,7 +99,7 @@
   </script>
 </head>
 
-<body style="overflow:hidden;">
+<body>
   <nav class="navbar navbar-default navbar-fixed-top">
     <div class="container-fluid">
       <div class="navbar-header">
@@ -126,7 +126,7 @@
     <div class="col-md-5" style="padding:0;">
       <textarea id="json-src" placeholder="在此粘贴需要校验的 JSON 数据..." class="form-control" style="height:calc(100vh - 100px);padding:20px;border:0;border-right:solid 1px #e8ebee;border-radius:0;resize:none;outline:none;">{"name":"test","valid":true,"count":42}</textarea>
     </div>
-    <div class="col-md-7" style="padding:0;">
+    <div class="col-md-7 jt-results" style="padding:0;">
                   <div class="jt-toolbar">
         <button type="button" class="jt-btn copy" data-clipboard-target="#json-target" aria-label="复制"><i class="fa fa-copy"></i><span>复制</span></button>
         <button type="button" class="jt-btn repair" aria-label="一键修复"><i class="fa fa-magic"></i><span>修复</span></button>
@@ -182,14 +182,14 @@
     <li>修正后重新粘贴校验，直到右侧正常显示格式化结果</li>
     <li>如果 JSON 来自程序生成，检查序列化代码是否使用了标准库</li>
   </ol>
-  <p>如果错误提示是 <code>Unexpected token</code>，可以查看<a href="/courses/debug/unexpected-token">Unexpected token 报错排查指南</a>，按报错关键字逐项定位。</p>
+  <p>如果错误提示是 <code>Unexpected token</code>，可以查看<a href="/courses/debug/unexpected-token">Unexpected token 报错排查指南</a>；如果提示 <code>Unexpected end of JSON input</code>，可以查看<a href="/courses/debug/unexpected-end-of-json-input">空响应与截断报错排查指南</a>。</p>
 
   <h2>相关工具</h2>
-  <p><a href="/">JSON 在线解析</a> · <a href="/json-format">JSON 格式优化</a> · <a href="/json-parse">JSON 解析工具</a> · <a href="/json-compress">JSON 压缩</a> · <a href="/courses/beginner/json-parse-error">JSON 错误处理教程</a></p>
+  <p><a href="/">JSON 在线解析</a> · <a href="/json-format">JSON格式化</a> · <a href="/json-parse">JSON 解析工具</a> · <a href="/json-compress">JSON 压缩</a> · <a href="/courses/beginner/json-parse-error">JSON 错误处理教程</a></p>
   </div>
 </section>
 
-<footer class="fixed_footer">
+<footer class="float_footer">
     <div id="copyright">
         &copy; 2021<script>new Date().getFullYear()>2021&&document.write("-"+new Date().getFullYear());</script> <a href="/">JsonTool.cn</a>
         <span class="foot-links">

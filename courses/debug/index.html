@@ -29,7 +29,7 @@
   <link rel="bookmark" href="/img/favicon.ico" type="image/x-icon" />
 
   <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css" />
-  <link rel="stylesheet" type="text/css" href="/css/base.v3.css?v=7" />
+  <link rel="stylesheet" type="text/css" href="/css/base.v3.css?v=8" />
 
   <script type="application/ld+json">
   {
@@ -40,10 +40,11 @@
     "url": "https://jsontool.cn/courses/debug/",
     "inLanguage": "zh-CN",
     "datePublished": "2026-10-30",
-    "dateModified": "2026-10-30",
+    "dateModified": "2026-12-20",
     "isPartOf": {"@type": "WebSite", "name": "JsonTool.cn", "url": "https://jsontool.cn/"},
     "hasPart": [
-      {"@type": "TechArticle", "name": "Unexpected token报错：原因、定位与修复", "url": "https://jsontool.cn/courses/debug/unexpected-token"}
+      {"@type": "TechArticle", "name": "Unexpected token报错：原因、定位与修复", "url": "https://jsontool.cn/courses/debug/unexpected-token"},
+      {"@type": "TechArticle", "name": "Unexpected end of JSON input报错：原因、排查与修复", "url": "https://jsontool.cn/courses/debug/unexpected-end-of-json-input"}
     ]
   }
   </script>
@@ -122,7 +123,7 @@
 
     <article class="topic-content">
       <h1>JSON错误排查</h1>
-      <p class="topic-meta">最后更新：2026年10月30日</p>
+      <p class="topic-meta">最后更新：2026年12月20日</p>
 
       <p class="topic-lead">JSON解析报错通常不是单个字符的问题，而是数据来源、语法或编码问题。本专题面向已经拿到报错、需要快速定位和修复的开发者，按报错类型整理原因、定位方法和修复步骤。基础语法请先看<a href="/courses/beginner/json-syntax">JSON语法基础</a>。</p>
 
@@ -149,8 +150,8 @@
             </tr>
             <tr>
               <td>数据来源</td>
-              <td>接口返回HTML、空响应、响应被截断</td>
-              <td><a href="/courses/debug/unexpected-token">同一篇已覆盖</a></td>
+              <td>接口返回HTML或XML、代理改写响应</td>
+              <td><a href="/courses/debug/unexpected-token">Unexpected token报错排查</a></td>
             </tr>
             <tr>
               <td>非标准JSON</td>
@@ -158,9 +159,9 @@
               <td><a href="/courses/debug/unexpected-token">同一篇已覆盖</a></td>
             </tr>
             <tr>
-              <td>其他解析错误</td>
-              <td><code>Unexpected end of JSON input</code></td>
-              <td>持续补充</td>
+              <td>截断与空响应</td>
+              <td><code>Unexpected end of JSON input</code>、<code>Unterminated string in JSON</code>、HTTP 204空响应</td>
+              <td><a href="/courses/debug/unexpected-end-of-json-input">Unexpected end of JSON input报错排查</a></td>
             </tr>
             <tr>
               <td>精度与编码</td>
@@ -185,7 +186,7 @@
         <li><a href="/json-parse">JSON解析工具</a>：解析JSON字符串并查看结构。</li>
       </ul>
 
-      <p class="update-note">专题会按报错类型持续补充，优先覆盖<code>Unexpected end of JSON input</code>、尾随逗号与单引号、BOM、大整数精度。遇到未覆盖的报错，可通过页脚的“投诉/建议”反馈。</p>
+      <p class="update-note">专题会按报错类型持续补充，后续按实际搜索问题优先覆盖Python/Java JSON解析报错、大整数精度丢失与中文Unicode转义。遇到未覆盖的报错，可通过顶部“投诉/建议”反馈。</p>
     </article>
   </main>
 

@@ -31,7 +31,7 @@
   <link rel="bookmark" href="/img/favicon.ico" type="image/x-icon" />
 
   <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css" />
-  <link rel="stylesheet" type="text/css" href="/css/base.v3.css?v=7" />
+  <link rel="stylesheet" type="text/css" href="/css/base.v3.css?v=8" />
 
   <script type="application/ld+json">
   {
@@ -492,7 +492,7 @@ JSON.parse(cleaned);</code></pre>
         <h2 id="not-syntax">不是语法错：空响应、截断和类型错误</h2>
         <p>有些<code>Unexpected token</code>并不是JSON语法问题，而是解析之前的数据就错了。</p>
         <ul>
-          <li><code>Unexpected end of JSON input</code>：空字符串、响应被截断、文件没写完。</li>
+          <li><code>Unexpected end of JSON input</code>：空字符串、响应被截断、文件没写完，详见<a href="/courses/debug/unexpected-end-of-json-input">Unexpected end of JSON input排查指南</a>。</li>
           <li><code>JSON.parse(undefined)</code>：传入<code>undefined</code>，报错里可能包含<code>undefined</code>或旧版<code>u</code>。</li>
           <li><code>JSON.parse(object)</code>：传入对象，报错里包含<code>[object Object]</code>或旧版<code>o</code>。</li>
           <li>服务端返回HTML：报错里包含<code>&lt;</code>。</li>
@@ -574,6 +574,7 @@ if (!res.ok) {
         <h2 id="related">相关阅读</h2>
         <ul class="related-list">
           <li><a href="/courses/debug/">JSON错误排查专题</a>：按报错类型查看全部排查指南。</li>
+          <li><a href="/courses/debug/unexpected-end-of-json-input">Unexpected end of JSON input报错排查</a>：处理空响应、HTTP 204、响应截断与未闭合报错。</li>
           <li>在<a href="/json-validate">JSON校验工具</a>中粘贴原始JSON，查看错误行列。</li>
           <li><a href="/json-format">JSON格式化工具</a>：格式化、压缩和一键修复。</li>
           <li><a href="/json-parse">JSON解析工具</a>：解析JSON字符串并查看结构。</li>
@@ -598,6 +599,7 @@ if (!res.ok) {
           <ul>
             <li><a href="/courses/debug/">错误排查专题</a></li>
             <li class="current">Unexpected token</li>
+            <li><a href="/courses/debug/unexpected-end-of-json-input">Unexpected end of JSON input</a></li>
             <li><a href="/courses/beginner/json-parse-error">JSON解析错误处理</a></li>
             <li><a href="/courses/beginner/json-syntax">JSON语法基础</a></li>
           </ul>

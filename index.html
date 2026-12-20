@@ -103,7 +103,7 @@
   <link rel="stylesheet" type="text/css" href="/css/font-awesome.min.css" />
   <link rel="stylesheet" type="text/css" href="/css/toastr.min.css" />
 
-  <link rel="stylesheet" type="text/css" href="css/base.v3.css?v=7" />
+  <link rel="stylesheet" type="text/css" href="/css/base.v3.css?v=8" />
 
   <script src="/js/vendor/jquery.min.js"></script>
   <script src="/js/vendor/clipboard.min.js"></script>
@@ -128,7 +128,7 @@
   </script>
 </head>
 
-<body style="overflow:hidden;">
+<body>
   <!-- 导航栏 -->
   <nav class="navbar navbar-default navbar-fixed-top">
     <div class="container-fluid">
@@ -165,7 +165,7 @@
           <textarea id="json-src" placeholder="在此输入json字符串或XML字符串..." class="form-control"  style="padding:20px;border:0;border-right:solid 1px #e8ebee;border-radius:0;resize: none; outline:none;height:calc(100vh - 100px);">{"i":200,"str":"ok"}</textarea>
       </div>
       <!-- 右边文本框和功能按钮 -->
-      <div class="col-md-7" style="padding:0;">
+      <div class="col-md-7 jt-results" style="padding:0;">
                 <div class="jt-toolbar">
         <button type="button" class="jt-btn copy" data-clipboard-target="#json-target" aria-label="复制"><i class="fa fa-copy"></i><span>复制</span></button>
         <button type="button" class="jt-btn repair" aria-label="一键修复"><i class="fa fa-magic"></i><span>修复</span></button>
@@ -228,7 +228,7 @@
 
   <h2>JSON 在线工具集</h2>
   <ul>
-    <li><a href="/json-format">JSON 格式优化</a> — JSON 格式化、美化、缩进调整</li>
+    <li><a href="/json-format">JSON格式化</a> — JSON 格式化、美化、缩进调整</li>
     <li><a href="/json-parse">JSON 在线解析</a> — JSON 字符串解析与错误定位</li>
     <li><a href="/json-validate">JSON 校验工具</a> — 基于 JSONLint 标准的语法校验</li>
     <li><a href="/json-compress">JSON 压缩工具</a> — 去除空格换行，最小化 JSON</li>
@@ -261,7 +261,7 @@
 </section>
 
 <!--footer start-->
-<footer class="fixed_footer">
+<footer class="float_footer">
     <div id="copyright">
         &copy; 2021<script>new Date().getFullYear()>2021&&document.write("-"+new Date().getFullYear());</script> <a href="/">JsonTool.cn</a>
         <span class="foot-links">

@@ -44,7 +44,7 @@
   <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css" />
   <link rel="stylesheet" type="text/css" href="/css/font-awesome.min.css" />
   <link rel="stylesheet" type="text/css" href="/css/toastr.min.css" />
-  <link rel="stylesheet" type="text/css" href="css/base.v3.css?v=7" />
+  <link rel="stylesheet" type="text/css" href="/css/base.v3.css?v=8" />
 
   <script src="/js/vendor/jquery.min.js"></script>
   <script src="/js/vendor/clipboard.min.js"></script>
@@ -67,7 +67,7 @@
   </script>
 </head>
 
-<body style="overflow:hidden;">
+<body>
   <nav class="navbar navbar-default navbar-fixed-top">
     <div class="container-fluid">
       <div class="navbar-header">
@@ -102,7 +102,7 @@
     ]
 }</textarea>
     </div>
-    <div class="col-md-7" style="padding:0;">
+    <div class="col-md-7 jt-results" style="padding:0;">
                   <div class="jt-toolbar">
         <button type="button" class="jt-btn copy" data-clipboard-target="#json-target" aria-label="复制"><i class="fa fa-copy"></i><span>复制</span></button>
         <button type="button" class="jt-btn repair" aria-label="一键修复"><i class="fa fa-magic"></i><span>修复</span></button>
@@ -148,11 +148,11 @@
   </ul>
 
   <h2>相关工具</h2>
-  <p><a href="/">JSON 在线解析</a> · <a href="/json-format">JSON 格式优化</a> · <a href="/json-parse">JSON 解析工具</a> · <a href="/json-validate">JSON 校验</a> · <a href="/courses/">JSON 教程</a></p>
+  <p><a href="/">JSON 在线解析</a> · <a href="/json-format">JSON格式化</a> · <a href="/json-parse">JSON 解析工具</a> · <a href="/json-validate">JSON 校验</a> · <a href="/courses/">JSON 教程</a></p>
   </div>
 </section>
 
-<footer class="fixed_footer">
+<footer class="float_footer">
     <div id="copyright">
         &copy; 2021<script>new Date().getFullYear()>2021&&document.write("-"+new Date().getFullYear());</script> <a href="/">JsonTool.cn</a>
         <span class="foot-links">
