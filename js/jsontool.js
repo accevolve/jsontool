@@ -236,8 +236,8 @@
         renderCurrent();
         return;
       }
-      save();
-      if (window.ToolActions) ToolActions.transfer(e, this.textContent.replace(/"/g, ''), false);
+      if (!isExampleInput) save();
+      if (window.ToolActions) ToolActions.transfer(e, this.textContent.replace(/"/g, ''), isExampleInput);
     });
 
     $export.on('click', function (e) {

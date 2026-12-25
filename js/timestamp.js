@@ -53,11 +53,12 @@
   }
 
   function usingExample() {
-    return input.value === examples[fromDate ? 'date' : 'stamp'];
+    return input.value === examples[fromDate ? 'date' : 'stamp']
+      || Boolean(!fromDate && incoming && incoming.sample && input.value === incoming.value);
   }
 
   function usingIncoming() {
-    return Boolean(!fromDate && incoming && input.value === incoming.value);
+    return Boolean(!fromDate && incoming && !incoming.sample && input.value === incoming.value);
   }
 
   async function copy(text, result = true) {
@@ -200,7 +201,7 @@
   tick();
   setInterval(tick, 1000);
   input.value = drafts.stamp.text;
-  if (incoming) Actions.count('time_from_json');
+  if (incoming && !incoming.sample) Actions.count('time_from_json');
   render();
   if (transferFailed) {
     status.classList.add('tool-error');
