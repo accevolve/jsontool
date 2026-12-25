@@ -1,0 +1,37 @@
+js/jsontool.js
+  s_c882bb74d79fad::t_a2df732f82bf8b 239-240
+timestamp.html
+  s_c882bb74d79fad::t_d795cad888a361 55
+js/timestamp.js
+  s_c882bb74d79fad::t_25e8d5285778c4 56-57,61,204
+index.html
+  s_c882bb74d79fad::t_f6647e435412c7 156,196
+json-parse.html
+  s_c882bb74d79fad::t_341218b7b47ed8 138,173
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "69e8ea24971116b0ee3da391fc15aafdcd8cbf50",
+  "prompts": {},
+  "sessions": {
+    "s_c882bb74d79fad": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "23790212-31ab-468f-b98a-1c8358d00baa",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "accevolve <accevolve@163.com>"
+    }
+  },
+  "trace_turns": {
+    "t_104cd315b37889": 23,
+    "t_25e8d5285778c4": 26,
+    "t_341218b7b47ed8": 26,
+    "t_a2df732f82bf8b": 26,
+    "t_b2bc3f093ac165": 23,
+    "t_ce93e611105b8a": 26,
+    "t_d795cad888a361": 26,
+    "t_f6647e435412c7": 26
+  }
+}
