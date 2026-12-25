@@ -1,0 +1,76 @@
+json-format.html
+  s_c882bb74d79fad::t_61d694d21271d5 109-110
+courses/beginner/json-javascript.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+courses/beginner/json-intro.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+courses/debug/index.html
+  s_c882bb74d79fad::t_61d694d21271d5 225-226
+courses/debug/unexpected-token.html
+  s_c882bb74d79fad::t_61d694d21271d5 648-649
+index.html
+  s_c882bb74d79fad::t_61d694d21271d5 117-118
+courses/beginner/json-parse-tool.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+courses/beginner/json-database.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+json-parse.html
+  s_c882bb74d79fad::t_61d694d21271d5 108-109
+courses/beginner/json-advanced.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+courses/beginner/json-security.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+courses/beginner/json-schema.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+timestamp.html
+  s_c882bb74d79fad::t_61d694d21271d5 56
+courses/beginner/json-object-array.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+courses/beginner/json-syntax.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+courses/beginner/json-review-lessons.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+json-validate.html
+  s_c882bb74d79fad::t_61d694d21271d5 88-89
+courses/beginner/json-parse-error.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+json-to-excel.html
+  s_c882bb74d79fad::t_61d694d21271d5 58-59
+courses/index.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+sitemap-page.html
+  s_c882bb74d79fad::t_61d694d21271d5 29-30
+json-compress.html
+  s_c882bb74d79fad::t_61d694d21271d5 56-57
+courses/beginner/index.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+courses/beginner/json-application.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+courses/debug/unexpected-end-of-json-input.html
+  s_c882bb74d79fad::t_61d694d21271d5 440-441
+json-to-xml.html
+  s_c882bb74d79fad::t_61d694d21271d5 56-57
+courses/beginner/json-data-type.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+courses/beginner/json-web-develop.html
+  s_c882bb74d79fad::t_61d694d21271d5 32-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "65865eb0a8aeb05df67cd42e59c432107cb71572",
+  "prompts": {},
+  "sessions": {
+    "s_c882bb74d79fad": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "23790212-31ab-468f-b98a-1c8358d00baa",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "accevolve <accevolve@163.com>"
+    }
+  },
+  "trace_turns": {
+    "t_61d694d21271d5": 29
+  }
+}
