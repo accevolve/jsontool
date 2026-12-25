@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Unix时间戳转换 - 日期批量互转 | JsonTool.cn</title>
+  <meta name="dateUpdate" content="2026-12-25" />
+  <meta name="description" content="在线批量转换Unix时间戳和日期时间，自动识别秒与毫秒，支持北京时间（UTC+8）和UTC切换。查看当前时间戳、逐行定位错误，并提供多语言获取时间戳速查。" />
+  <meta name="keywords" content="时间戳转换,unix时间戳,时间戳转日期,日期转时间戳,在线时间戳转换,毫秒时间戳,批量时间戳转换" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <meta name="baidu-site-verification" content="code-K26efHPQnS" />
+  <link rel="canonical" href="https://jsontool.cn/timestamp" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Unix时间戳转换 - 日期批量互转 | JsonTool.cn" />
+  <meta property="og:description" content="秒、毫秒Unix时间戳与日期时间批量互转，支持北京时间（UTC+8）与UTC，附常用语言获取时间戳速查。" />
+  <meta property="og:url" content="https://jsontool.cn/timestamp" />
+  <meta property="og:site_name" content="JsonTool.cn" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://jsontool.cn/img/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://jsontool.cn/img/og-cover.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Unix时间戳转换器",
+    "url": "https://jsontool.cn/timestamp",
+    "description": "在线批量转换Unix秒、毫秒时间戳与日期时间，支持北京时间（UTC+8）和UTC切换，全程浏览器本地计算。",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://jsontool.cn/"},
+      {"@type": "ListItem", "position": 2, "name": "时间戳转换", "item": "https://jsontool.cn/timestamp"}
+    ]
+  }
+  </script>
+  <link rel="shortcut icon" href="/img/favicon.ico" />
+  <link rel="stylesheet" href="/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="/css/base.v3.css?v=9" />
+  <link rel="stylesheet" href="/css/converters.css?v=2" />
+  <script defer src="/js/vendor/jquery.min.js"></script>
+  <script defer src="/js/vendor/bootstrap.min.js"></script>
+  <script defer src="/js/tool-actions.js?v=2"></script>
+  <script defer src="/js/timestamp-core.js?v=1"></script>
+  <script defer src="/js/timestamp.js?v=2"></script>
+  <script defer charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"
+          onload="if (location.hostname === 'jsontool.cn' &amp;&amp; window.LA) LA.init({id:'3QI5NUMVM8jytlw7',ck:'3QI5NUMVM8jytlw7'})"></script>
+</head>
+<body class="tool-page">
+  <nav class="navbar navbar-default navbar-fixed-top">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false">
+          <span class="sr-only">切换导航</span>
+          <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="/"><span class="brand-mark">{<i>:</i>}</span>Jsontool.cn</a>
+      </div>
+      <div id="navbar" class="collapse navbar-collapse navbar-right">
+        <ul class="nav navbar-nav">
+          <li><a href="/">首页</a></li>
+          <li><a href="/json-to-excel">JSON转Excel</a></li>
+          <li><a href="/timestamp" aria-current="page">时间戳转换</a></li>
+          <li><a href="/courses/">教程</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main class="converter time-converter">
+    <div class="tool-heading">
+      <h1>时间戳转换器</h1>
+      <span class="local-note"><i class="fa fa-lock" aria-hidden="true"></i>数据仅在浏览器内处理</span>
+    </div>
+    <div class="time-settings">
+      <div class="time-switch" role="group" aria-label="转换方向">
+        <button type="button" id="to-date" aria-pressed="true">时间戳转日期</button>
+        <button type="button" id="to-stamp" aria-pressed="false">日期转时间戳</button>
+      </div>
+      <div class="clock">
+        <span>当前时间戳（秒）</span>
+        <strong id="now"></strong>
+        <button type="button" class="jt-btn" id="copy-now" aria-label="复制当前秒时间戳"><i class="fa fa-copy" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="tool-workspace">
+      <section class="tool-panel">
+        <div class="panel-tools">
+          <h2><label id="time-label" for="time-input">Unix时间戳</label></h2>
+          <select id="time-unit" aria-label="时间戳单位">
+            <option value="auto">自动识别</option>
+            <option value="s">秒（s）</option>
+            <option value="ms">毫秒（ms）</option>
+          </select>
+        </div>
+        <textarea id="time-input" class="tool-input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="输入时间戳，每行一个…">1735689600
+1735689600123
+1704067200</textarea>
+        <div class="panel-bottom">
+          <button type="button" class="jt-btn" id="use-now"><i class="fa fa-clock-o" aria-hidden="true"></i>填入当前时间</button>
+          <div class="tool-buttons">
+            <button type="button" class="jt-btn" id="sample">示例</button>
+            <button type="button" class="jt-btn danger" id="clear-input">清空</button>
+          </div>
+        </div>
+      </section>
+      <section class="tool-panel">
+        <div class="panel-tools">
+          <h2 id="time-heading">日期时间</h2>
+          <div class="tool-buttons" id="time-pages" hidden>
+            <button type="button" id="previous-results" class="jt-btn" aria-label="上一页结果"><i class="fa fa-chevron-left" aria-hidden="true"></i></button>
+            <span class="muted" id="time-range"></span>
+            <button type="button" id="next-results" class="jt-btn" aria-label="下一页结果"><i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+          </div>
+          <select id="time-zone" aria-label="时区">
+            <option value="beijing">北京时间（UTC+8）</option>
+            <option value="utc">协调世界时（UTC）</option>
+          </select>
+        </div>
+        <div class="table-scroll">
+          <table class="result-table" id="time-results" aria-label="逐行转换结果" hidden>
+            <thead><tr><th>行</th><th id="result-heading">转换结果</th><th>单位</th><th><span class="sr-only">复制结果</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="tool-empty" id="time-empty">每行输入一条数据，自动转换</p>
+        </div>
+        <div class="panel-bottom">
+          <span class="muted" id="time-count" role="status"></span>
+          <button type="button" class="tool-button primary" id="copy-results" disabled><i class="fa fa-copy" aria-hidden="true"></i>复制全部</button>
+        </div>
+      </section>
+    </div>
+    <p class="tool-message" id="time-status" role="status"></p>
+    <section class="tool-guide">
+      <div>
+        <h2>时间戳是秒还是毫秒？</h2>
+        <p>自动识别时，10位及以下按秒处理，11至13位按毫秒处理。1970年附近的毫秒值可能很短，遇到这种情况请手动选择毫秒。负数表示1970年1月1日UTC零点之前的时间。</p>
+      </div>
+      <div>
+        <h2>北京时间与UTC相差多久？</h2>
+        <p>这里的北京时间固定为UTC+8。时间戳<code>0</code>对应北京时间<code>1970-01-01 08:00:00</code>。日期转时间戳时，按所选时区解释输入，可精确到毫秒。选择秒时向下取整。</p>
+      </div>
+    </section>
+    <section class="time-cheatsheet" aria-label="常用语言获取当前时间戳">
+      <h2>常用语言获取当前Unix时间戳</h2>
+      <div class="cheatsheet-scroll">
+        <table class="cheatsheet-table">
+          <thead>
+            <tr><th>语言 / 环境</th><th>秒（10位）</th><th>毫秒（13位）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>JavaScript</td><td><code>Math.floor(Date.now() / 1000)</code></td><td><code>Date.now()</code></td></tr>
+            <tr><td>Python</td><td><code>int(time.time())</code></td><td><code>int(time.time() * 1000)</code></td></tr>
+            <tr><td>Java</td><td><code>Instant.now().getEpochSecond()</code></td><td><code>System.currentTimeMillis()</code></td></tr>
+            <tr><td>Go</td><td><code>time.Now().Unix()</code></td><td><code>time.Now().UnixMilli()</code></td></tr>
+            <tr><td>PHP</td><td><code>time()</code></td><td><code>(int)(microtime(true) * 1000)</code></td></tr>
+            <tr><td>MySQL</td><td><code>UNIX_TIMESTAMP()</code></td><td><code>FLOOR(UNIX_TIMESTAMP(NOW(3)) * 1000)</code></td></tr>
+            <tr><td>Linux Shell</td><td><code>date +%s</code></td><td><code>date +%s%3N</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <p class="tool-related">调试接口JSON数据时，可在<a href="/json-parse">JSON解析工具</a>中点击<code>created_at</code>、<code>timestamp</code>、<code>exp</code>等时间字段下的虚线数值，直接带入本页转换；也可将日志中的多行时间戳粘贴至此批量核对。</p>
+  </main>
+  <footer class="float_footer">
+    <div id="copyright">
+      &copy; 2021<script>new Date().getFullYear()>2021&&document.write("-"+new Date().getFullYear());</script> <a href="/">JsonTool.cn</a>
+      <span class="foot-links">
+        <a href="/json-parse">JSON解析</a> ·
+        <a href="/json-format">JSON格式化</a> ·
+        <a href="/json-validate">JSON校验</a> ·
+        <a href="/json-compress">JSON压缩</a> ·
+        <a href="/json-to-xml">JSON转XML</a> ·
+        <a href="/json-to-excel">JSON转Excel</a> ·
+        <a href="/timestamp">时间戳转换</a> ·
+        <a href="/courses/">JSON教程</a> ·
+        <a href="/sitemap-page">站点地图</a> ·
+        <a href="mailto:jsontool@163.com">投诉/建议</a>
+      </span>
+      <a class="beian-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">浙ICP备2026052185号-1</a> <a class="beian-link gongan-beian" href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020038" target="_blank" rel="noopener nofollow noreferrer"><img src="/img/police-beian.png" alt="公安备案图标" />浙公网安备33011002020038号</a>
+    </div>
+  </footer>
+</body>
+</html>

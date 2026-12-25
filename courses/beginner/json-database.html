@@ -7,6 +7,7 @@
   <meta name="description" content="介绍MongoDB、MySQL和PostgreSQL中的JSON存储与查询，涵盖文档插入、JSON/JSONB字段、路径查询与索引，并说明三类数据库的适用差异。" />
   <meta name="keywords" content="json数据库,mysql json,mongodb json,json存储,数据库json" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="applicable-device" content="pc,mobile" />
   <meta name="baidu-site-verification" content="code-K26efHPQnS" />
   <link rel="canonical" href="https://jsontool.cn/courses/beginner/json-database" />
   <meta property="og:type" content="article" />
@@ -26,20 +27,10 @@
 
   <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css" />
 
-  <link rel="stylesheet" type="text/css" href="../../css/base.v3.css?v=7" />
+  <link rel="stylesheet" type="text/css" href="/css/base.v3.css?v=9" />
 
   <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
-  <script>LA.init({id:"3QI5NUMVM8jytlw7",ck:"3QI5NUMVM8jytlw7"})</script>
-  <script>
-    (function(){
-      var bp = document.createElement('script');
-      var curProtocol = window.location.protocol.split(':')[0];
-      if (curProtocol === 'https') { bp.src = 'https://zz.bdstatic.com/linksubmit/push.js'; }
-      else { bp.src = 'http://push.zhanzhang.baidu.com/push.js'; }
-      var s = document.getElementsByTagName("script")[0];
-      s.parentNode.insertBefore(bp, s);
-    })();
-  </script>
+  <script>if(window.LA){LA.init({id:"3QI5NUMVM8jytlw7",ck:"3QI5NUMVM8jytlw7"})}</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jsontool.cn/"},{"@type":"ListItem","position":2,"name":"JSON 教程","item":"https://jsontool.cn/courses/"},{"@type":"ListItem","position":3,"name":"入门教程","item":"https://jsontool.cn/courses/beginner/"},{"@type":"ListItem","position":4,"name":"JSON 与数据库","item":"https://jsontool.cn/courses/beginner/json-database"}]}
   </script>
@@ -63,19 +54,22 @@
   <nav class="navbar navbar-default navbar-fixed-top">
     <div class="container-fluid">
       <div class="navbar-header">
-  <!--         <a class="navbar-brand" href="#">
-          <img alt="Brand" src="img/logo.png" height=40 width=200>
-        </a> -->
-          <a class="navbar-brand" href="/"><span class="brand-mark">{<i>:</i>}</span>Jsontool.cn</a>
-          <!-- <p class="navbar-text">JSON 在线解析、格式化、校验</p> -->
+        <button type="button" class="navbar-toggle collapsed" aria-controls="navbar" aria-expanded="false">
+          <span class="sr-only">切换导航</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="/"><span class="brand-mark">{<i>:</i>}</span>Jsontool.cn</a>
       </div><!-- /.navbar-header -->
       <div id="navbar" class="collapse navbar-collapse navbar-right">
         <ul class="nav navbar-nav">
           <li><a href="/">首页</a></li>
+          <li><a href="/json-to-excel">JSON转Excel</a></li>
+          <li><a href="/timestamp">时间戳转换</a></li>
           <li><a href="/courses/">教程</a></li>
-          <li><a href="mailto:jsontool@163.com">投诉/建议</a></li>
-      </ul>
-    </div><!-- /.navbar-collapse -->
+        </ul>
+      </div><!-- /.navbar-collapse -->
   </div><!-- /.container -->
   </nav>
 
@@ -210,9 +204,34 @@ WHERE CAST(data-&gt;&gt;'$.age' AS UNSIGNED) = 30;
 
 <!--footer start-->
 <footer class="float_footer">
-    <div id="copyright">
-        &copy; 2021<script>new Date().getFullYear()>2021&&document.write("-"+new Date().getFullYear());</script> <a href="/">JsonTool.cn</a>, All rights reserved. <a class="beian-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">浙ICP备2026052185号-1</a> <a class="beian-link gongan-beian" href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020038" target="_blank" rel="noopener nofollow noreferrer"><img src="/img/police-beian.png" alt="公安备案图标" />浙公网安备33011002020038号</a>
-    </div>
+  <div id="copyright">
+    &copy; 2021<script>new Date().getFullYear()>2021&&document.write("-"+new Date().getFullYear());</script> <a href="/">JsonTool.cn</a>
+    <span class="foot-links">
+      <a href="/json-parse">JSON解析</a> ·
+      <a href="/json-format">JSON格式化</a> ·
+      <a href="/json-validate">JSON校验</a> ·
+      <a href="/json-compress">JSON压缩</a> ·
+      <a href="/json-to-xml">JSON转XML</a> ·
+      <a href="/json-to-excel">JSON转Excel</a> ·
+      <a href="/timestamp">时间戳转换</a> ·
+      <a href="/courses/">JSON教程</a> ·
+      <a href="/sitemap-page">站点地图</a> ·
+      <a href="mailto:jsontool@163.com">投诉/建议</a>
+    </span>
+    <a class="beian-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">浙ICP备2026052185号-1</a> <a class="beian-link gongan-beian" href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020038" target="_blank" rel="noopener nofollow noreferrer"><img src="/img/police-beian.png" alt="公安备案图标" />浙公网安备33011002020038号</a>
+  </div>
 </footer>
+<script>
+  (function(){
+    var toggle=document.querySelector('.navbar-toggle');
+    var nav=document.getElementById('navbar');
+    if(!toggle||!nav)return;
+    toggle.addEventListener('click',function(){
+      var open=nav.classList.toggle('in');
+      toggle.setAttribute('aria-expanded',open?'true':'false');
+      toggle.classList.toggle('collapsed',!open);
+    });
+  })();
+</script>
 </body>
 </html>

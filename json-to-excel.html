@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>JSON转Excel与CSV在线工具 | JsonTool.cn</title>
+  <meta name="dateUpdate" content="2026-12-25" />
+  <meta name="description" content="粘贴JSON或导入本地文件，选择要展开的数组和导出列，预览表格并下载Excel或CSV。支持嵌套数据，Excel按文本保存长整数，全程在浏览器内转换。" />
+  <meta name="keywords" content="json转excel,json转csv,json导出excel,在线json转excel,json表格预览,json转xlsx" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <meta name="baidu-site-verification" content="code-K26efHPQnS" />
+  <link rel="canonical" href="https://jsontool.cn/json-to-excel" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="JSON转Excel与CSV在线工具 | JsonTool.cn" />
+  <meta property="og:description" content="选择JSON数组、预览表格并导出Excel或CSV，保留长整数与UTF-8中文编码。" />
+  <meta property="og:url" content="https://jsontool.cn/json-to-excel" />
+  <meta property="og:site_name" content="JsonTool.cn" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:image" content="https://jsontool.cn/img/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://jsontool.cn/img/og-cover.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "JSON转Excel与CSV在线工具",
+    "url": "https://jsontool.cn/json-to-excel",
+    "description": "粘贴JSON或导入本地文件，选择要展开的数组和导出列，预览表格并下载Excel或CSV，全程在浏览器本地完成。",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "首页", "item": "https://jsontool.cn/"},
+      {"@type": "ListItem", "position": 2, "name": "JSON转Excel", "item": "https://jsontool.cn/json-to-excel"}
+    ]
+  }
+  </script>
+  <link rel="shortcut icon" href="/img/favicon.ico" />
+  <link rel="stylesheet" href="/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="/css/base.v3.css?v=9" />
+  <link rel="stylesheet" href="/css/converters.css?v=2" />
+  <script defer src="/js/vendor/jquery.min.js"></script>
+  <script defer src="/js/vendor/bootstrap.min.js"></script>
+  <script defer src="/js/vendor/lossless-json.umd.js?v=2"></script>
+  <script defer src="/js/jsontool-core.js?v=3"></script>
+  <script defer src="/js/tool-actions.js?v=2"></script>
+  <script defer src="/js/table-export.js?v=1"></script>
+  <script defer src="/js/vendor/xlsx.mini.min.js?v=0.20.3"></script>
+  <script defer src="/js/json-to-excel.js?v=2"></script>
+  <script defer charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"
+          onload="if (location.hostname === 'jsontool.cn' &amp;&amp; window.LA) LA.init({id:'3QI5NUMVM8jytlw7',ck:'3QI5NUMVM8jytlw7'})"></script>
+</head>
+<body class="tool-page">
+  <nav class="navbar navbar-default navbar-fixed-top">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false">
+          <span class="sr-only">切换导航</span>
+          <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="/"><span class="brand-mark">{<i>:</i>}</span>Jsontool.cn</a>
+      </div>
+      <div id="navbar" class="collapse navbar-collapse navbar-right">
+        <ul class="nav navbar-nav">
+          <li><a href="/">首页</a></li>
+          <li><a href="/json-to-excel" aria-current="page">JSON转Excel</a></li>
+          <li><a href="/timestamp">时间戳转换</a></li>
+          <li><a href="/courses/">教程</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main class="converter">
+    <div class="tool-heading">
+      <h1>JSON转Excel</h1>
+      <span class="local-note"><i class="fa fa-lock" aria-hidden="true"></i>数据仅在浏览器内处理</span>
+    </div>
+    <div class="tool-workspace">
+      <section class="tool-panel">
+        <div class="panel-tools">
+          <h2><label for="table-input">JSON数据</label></h2>
+          <div class="tool-buttons">
+            <input type="file" id="json-file" accept=".json,.txt,application/json,text/plain" hidden />
+            <button type="button" class="jt-btn" id="import-file"><i class="fa fa-folder-open-o" aria-hidden="true"></i>导入文件</button>
+            <button type="button" class="jt-btn" id="sample">示例</button>
+            <button type="button" class="jt-btn danger" id="clear-input">清空</button>
+          </div>
+        </div>
+        <textarea id="table-input" class="tool-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="粘贴JSON对象或数组，自动预览表格…">[
+  {
+    "订单号": 202612200000000001,
+    "商品": "无线键盘",
+    "数量": 2,
+    "金额": 398
+  },
+  {
+    "订单号": 202612200000000002,
+    "商品": "显示器支架",
+    "数量": 1,
+    "金额": 269.5
+  },
+  {
+    "订单号": 202612200000000003,
+    "商品": "扩展坞",
+    "数量": 1,
+    "金额": 128
+  },
+  {
+    "订单号": 202612200000000004,
+    "商品": "数据线",
+    "数量": 3,
+    "金额": 59.7
+  },
+  {
+    "订单号": 202612200000000005,
+    "商品": "蓝牙鼠标",
+    "数量": 1,
+    "金额": 109
+  }
+]</textarea>
+        <div class="panel-bottom">
+          <span id="input-info" class="muted" role="status"></span>
+          <div id="source-picker" hidden>
+            <label for="table-source">数据源</label>
+            <select id="table-source"></select>
+          </div>
+        </div>
+      </section>
+      <section class="tool-panel">
+        <div class="panel-tools">
+          <h2>表格预览</h2>
+          <div class="tool-buttons" id="column-pages" hidden>
+            <button type="button" id="previous-columns" class="jt-btn" aria-label="上一组列"><i class="fa fa-chevron-left" aria-hidden="true"></i></button>
+            <span class="muted" id="column-range"></span>
+            <button type="button" id="next-columns" class="jt-btn" aria-label="下一组列"><i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+          </div>
+          <span class="muted" id="table-count" role="status"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="result-table" id="table-preview" aria-label="待导出的数据预览" hidden>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+          <p class="tool-empty" id="preview-message" role="status">粘贴JSON或导入文件即可预览</p>
+        </div>
+        <div class="panel-bottom">
+          <span id="column-info" class="muted"></span>
+          <div class="tool-buttons">
+            <button type="button" class="tool-button" id="download-csv" disabled>下载CSV</button>
+            <button type="button" class="tool-button primary" id="download-xlsx" disabled><i class="fa fa-download" aria-hidden="true"></i>下载Excel</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="tool-message" id="export-status" role="status"></p>
+    <section class="tool-guide">
+      <div>
+        <h2>如何把接口返回的数组转成表格？</h2>
+        <p>如果记录在<code>data.list</code>中，选择数据源<code>$.data.list</code>。每个元素占一行，所有记录的字段合并为表头。取消勾选可跳过该列，嵌套对象和数组会保留为单元格内的JSON文本。</p>
+      </div>
+      <div>
+        <h2>如何保留订单号、前导零与中文编码？</h2>
+        <p>优先下载Excel（.xlsx），超过15位的整数和带前导零的字符串按文本写入。CSV默认带UTF-8 BOM，Excel直接打开中文不乱码；因CSV缺少列类型，导入编号列时仍建议设为文本，可能触发公式的文本会自动加前导制表符。</p>
+      </div>
+    </section>
+    <p class="tool-related">遇到格式错误？先用<a href="/json-parse">JSON解析工具</a>定位错误，或<a href="/json-validate">校验JSON</a>。</p>
+  </main>
+  <footer class="float_footer">
+    <div id="copyright">
+      &copy; 2021<script>new Date().getFullYear()>2021&&document.write("-"+new Date().getFullYear());</script> <a href="/">JsonTool.cn</a>
+      <span class="foot-links">
+        <a href="/json-parse">JSON解析</a> ·
+        <a href="/json-format">JSON格式化</a> ·
+        <a href="/json-validate">JSON校验</a> ·
+        <a href="/json-compress">JSON压缩</a> ·
+        <a href="/json-to-xml">JSON转XML</a> ·
+        <a href="/json-to-excel">JSON转Excel</a> ·
+        <a href="/timestamp">时间戳转换</a> ·
+        <a href="/courses/">JSON教程</a> ·
+        <a href="/sitemap-page">站点地图</a> ·
+        <a href="mailto:jsontool@163.com">投诉/建议</a>
+      </span>
+      <a class="beian-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">浙ICP备2026052185号-1</a> <a class="beian-link gongan-beian" href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020038" target="_blank" rel="noopener nofollow noreferrer"><img src="/img/police-beian.png" alt="公安备案图标" />浙公网安备33011002020038号</a>
+    </div>
+  </footer>
+</body>
+</html>

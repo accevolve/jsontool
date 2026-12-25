@@ -97,7 +97,7 @@
   <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css" />
   <link rel="stylesheet" type="text/css" href="/css/font-awesome.min.css" />
   <link rel="stylesheet" type="text/css" href="/css/toastr.min.css" />
-  <link rel="stylesheet" type="text/css" href="/css/base.v3.css?v=8" />
+  <link rel="stylesheet" type="text/css" href="/css/base.v3.css?v=9" />
 
   <script src="/js/vendor/jquery.min.js"></script>
   <script src="/js/vendor/clipboard.min.js"></script>
@@ -108,16 +108,6 @@
 
   <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
   <script>LA.init({id:"3QI5NUMVM8jytlw7",ck:"3QI5NUMVM8jytlw7"})</script>
-  <script>
-    (function(){
-      var bp = document.createElement('script');
-      var curProtocol = window.location.protocol.split(':')[0];
-      if (curProtocol === 'https') { bp.src = 'https://zz.bdstatic.com/linksubmit/push.js'; }
-      else { bp.src = 'http://push.zhanzhang.baidu.com/push.js'; }
-      var s = document.getElementsByTagName("script")[0];
-      s.parentNode.insertBefore(bp, s);
-    })();
-  </script>
 </head>
 
 <body>
@@ -133,10 +123,11 @@
         <a class="navbar-brand" href="/"><span class="brand-mark">{<i>:</i>}</span>Jsontool.cn</a>
       </div>
       <div id="navbar" class="collapse navbar-collapse navbar-right">
-                <ul class="nav navbar-nav">
+        <ul class="nav navbar-nav">
           <li><a href="/">首页</a></li>
+          <li><a href="/json-to-excel">JSON转Excel</a></li>
+          <li><a href="/timestamp">时间戳转换</a></li>
           <li><a href="/courses/">教程</a></li>
-          <li><a href="mailto:jsontool@163.com">投诉/建议</a></li>
         </ul>
       </div>
     </div>
@@ -177,7 +168,8 @@
 <script src="js/vendor/lossless-json.umd.js?v=2"></script>
 <script src="js/vendor/jsonrepair.umd.min.js?v=2"></script>
 <script src="js/jsontool-core.js?v=3"></script>
-<script src="js/jsontool.js?v=5"></script>
+<script src="/js/tool-actions.js?v=2"></script>
+<script src="/js/jsontool.js?v=7"></script>
 
 <section class="seo-content">
   <div class="seo-inner">
@@ -230,13 +222,16 @@
     <div id="copyright">
         &copy; 2021<script>new Date().getFullYear()>2021&&document.write("-"+new Date().getFullYear());</script> <a href="/">JsonTool.cn</a>
         <span class="foot-links">
-          <a href="/json-format">JSON格式化</a> ·
           <a href="/json-parse">JSON解析</a> ·
+          <a href="/json-format">JSON格式化</a> ·
           <a href="/json-validate">JSON校验</a> ·
           <a href="/json-compress">JSON压缩</a> ·
           <a href="/json-to-xml">JSON转XML</a> ·
+          <a href="/json-to-excel">JSON转Excel</a> ·
+          <a href="/timestamp">时间戳转换</a> ·
           <a href="/courses/">JSON教程</a> ·
-          <a href="/sitemap-page">站点地图</a>
+          <a href="/sitemap-page">站点地图</a> ·
+          <a href="mailto:jsontool@163.com">投诉/建议</a>
         </span>
         <a class="beian-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">浙ICP备2026052185号-1</a> <a class="beian-link gongan-beian" href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020038" target="_blank" rel="noopener nofollow noreferrer"><img src="/img/police-beian.png" alt="公安备案图标" />浙公网安备33011002020038号</a>
     </div>

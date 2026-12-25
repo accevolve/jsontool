@@ -19,6 +19,7 @@ body{
 #json-src, #json-target, pre, code{
     font-family:ui-monospace,"SF Mono",Menlo,Monaco,Consolas,"Cascadia Mono","Courier New",monospace;
 }
+h1 code, h2 code, h3 code, h4 code{ overflow-wrap:anywhere; }
 
 .tooltip{ font-size:12px; position:absolute; padding:5px; z-index:100000; opacity:.8; }
 
@@ -40,7 +41,9 @@ body{
 .brand-mark i{ font-style:normal; color:#f59e0b; }
 .navbar-default .navbar-nav>li>a{ color:#5b6b7b; font-size:13px; }
 .navbar-default .navbar-nav>li>a:hover,
-.navbar-default .navbar-nav>li>a:focus{ color:#111827; }
+.navbar-default .navbar-nav>li>a:focus,
+.navbar-default .navbar-nav>li>a[aria-current="page"]{ color:#111827; }
+.navbar-default .navbar-nav>li>a[aria-current="page"]{ font-weight:600; }
 .navbar-default .navbar-toggle{ border:none; }
 .navbar-default .navbar-toggle:hover,
 .navbar-default .navbar-toggle:focus{ background:#f3f4f6; }
@@ -78,6 +81,10 @@ body{
 .jt-btn .fa{ font-size:14px; }
 .jt-btn:hover{ background:#f3f4f6; color:#111827; }
 .jt-btn:active{ background:#e9eaec; }
+.jt-btn.jt-export{ color:#1f2937; background:#f1f4f7; }
+.jt-btn.jt-export:hover{ background:#e2e8ee; }
+#json-target .jt-time-link{ display:inline; color:inherit; border-bottom:1px dashed currentColor; }
+#json-target .jt-time-link:hover{ background:#edf4ff; }
 .jt-btn.is-active{ background:#1f2937; color:#fff; }        /* 压缩 / 转XML 激活态 */
 .jt-btn.danger:hover{ background:#fdecec; color:#e5533d; }  /* 清空 */
 .jt-spacer{ flex:1 1 8px; min-width:8px; }
@@ -123,6 +130,10 @@ main.row-fluid::after{ content:""; display:table; clear:both; }
 @media (min-width: 992px) {
   .jt-results{ height:calc(100vh - 100px); display:flex; flex-direction:column; }
   .jt-results #json-target{ flex:1; min-height:0; height:auto !important; }
+}
+@media (min-width: 992px) and (max-width: 1220px) {
+  .jt-results .jt-btn{ padding:0 6px; gap:4px; }
+  .jt-results .jt-search input{ width:121px; }
 }
 #json-src{ font-size:13px; color:#374151; caret-color:#1f2937; }
 #json-src::placeholder{ color:#b7c0ca; }
@@ -190,7 +201,8 @@ main.row-fluid::after{ content:""; display:table; clear:both; }
 .float_footer{
   width: 100%;
   text-align: center;
-  line-height: 40px;
+  line-height: 1.9;
+  padding: 9px 16px;
   background:#fafbfc; border-top:1px solid #eef1f4;
 }
 #copyright{ font-size:12px; color:#98a2ad; }

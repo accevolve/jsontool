@@ -5,12 +5,14 @@
   <title>页面未找到 (404) - JsonTool.cn</title>
   <meta name="description" content="抱歉，您访问的页面不存在。返回 JsonTool.cn 首页继续使用 JSON 在线解析、格式化、校验、压缩等工具。" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="applicable-device" content="pc,mobile" />
   <meta name="robots" content="noindex,follow" />
   <link rel="shortcut icon" href="/img/favicon.ico" />
   <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css" />
-  <link rel="stylesheet" type="text/css" href="/css/base.v3.css?v=7" />
+  <link rel="stylesheet" type="text/css" href="/css/base.v3.css?v=9" />
   <style>
-    .err-wrap{max-width:680px;margin:0 auto;padding:120px 20px 60px;text-align:center;color:#555;line-height:1.8;}
+    body{min-height:100vh;display:flex;flex-direction:column;}
+    .err-wrap{flex:1;max-width:680px;margin:0 auto;padding:120px 20px 60px;text-align:center;color:#555;line-height:1.8;}
     .err-code{font-size:72px;font-weight:bold;color:#1f2937;margin:0;line-height:1;}
     .err-links a{color:#1f2937;text-decoration:underline;margin:0 8px;}
   </style>
@@ -19,11 +21,19 @@
   <nav class="navbar navbar-default navbar-fixed-top">
     <div class="container-fluid">
       <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" aria-controls="navbar" aria-expanded="false">
+          <span class="sr-only">切换导航</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
         <a class="navbar-brand" href="/"><span class="brand-mark">{<i>:</i>}</span>Jsontool.cn</a>
       </div>
       <div id="navbar" class="collapse navbar-collapse navbar-right">
         <ul class="nav navbar-nav">
           <li><a href="/">首页</a></li>
+          <li><a href="/json-to-excel">JSON转Excel</a></li>
+          <li><a href="/timestamp">时间戳转换</a></li>
           <li><a href="/courses/">教程</a></li>
         </ul>
       </div>
@@ -43,8 +53,41 @@
       <a href="/json-validate">JSON 校验</a> ·
       <a href="/json-compress">JSON 压缩</a> ·
       <a href="/json-to-xml">JSON 转 XML</a> ·
+      <a href="/json-to-excel">JSON转Excel</a> ·
+      <a href="/timestamp">时间戳转换</a> ·
       <a href="/courses/">JSON 教程</a>
     </p>
   </main>
+
+  <footer class="float_footer">
+    <div id="copyright">
+      &copy; 2021<script>new Date().getFullYear()>2021&&document.write("-"+new Date().getFullYear());</script> <a href="/">JsonTool.cn</a>
+      <span class="foot-links">
+        <a href="/json-parse">JSON解析</a> ·
+        <a href="/json-format">JSON格式化</a> ·
+        <a href="/json-validate">JSON校验</a> ·
+        <a href="/json-compress">JSON压缩</a> ·
+        <a href="/json-to-xml">JSON转XML</a> ·
+        <a href="/json-to-excel">JSON转Excel</a> ·
+        <a href="/timestamp">时间戳转换</a> ·
+        <a href="/courses/">JSON教程</a> ·
+        <a href="/sitemap-page">站点地图</a> ·
+        <a href="mailto:jsontool@163.com">投诉/建议</a>
+      </span>
+      <a class="beian-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">浙ICP备2026052185号-1</a> <a class="beian-link gongan-beian" href="https://beian.mps.gov.cn/#/query/webSearch?code=33011002020038" target="_blank" rel="noopener nofollow noreferrer"><img src="/img/police-beian.png" alt="公安备案图标" />浙公网安备33011002020038号</a>
+    </div>
+  </footer>
+  <script>
+    (function(){
+      var toggle=document.querySelector('.navbar-toggle');
+      var nav=document.getElementById('navbar');
+      if(!toggle||!nav)return;
+      toggle.addEventListener('click',function(){
+        var open=nav.classList.toggle('in');
+        toggle.setAttribute('aria-expanded',open?'true':'false');
+        toggle.classList.toggle('collapsed',!open);
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -31,6 +31,114 @@
     var renderedInput;
     var currentResult = null;
     var outputMode = '';
+    var isExampleInput = false;
+    var hasCopyableOutput = false;
+    var $export = $('.jt-export');
+
+    // Valid year range [2000-01-01, 2100-01-01] UTC in seconds and milliseconds.
+    var TS_SEC_MIN = 946684800;
+    var TS_SEC_MAX = 4102444800;
+    var TS_MS_MIN = 946684800000;
+    var TS_MS_MAX = 4102444800000;
+    var TS_VALUE_RE = /^"?([1-9]\d{8,9}|[1-9]\d{11,12})"?$/;
+    var CHINESE_NON_TIME_SUFFIX_RE = /(?:编号|序号|字段|名称|格式|时区|类型|方式|单位|长度|数量|次数|人数|用户|人员|账号|作者|标识|代码|状态|范围|偏移|差值|耗时|时长|id)$/i;
+    var CHINESE_TIME_RE = /(?:时间戳|时间|日期|有效期|过期|截止|创建于|更新于|修改于|发布于|开始于|结束于|生于|生日)(?:[（(][^）)]*[）)])?(?:秒|毫秒)?$/;
+    function makeLookup(list) {
+      var map = Object.create(null);
+      for (var i = 0; i < list.length; i++) map[list[i]] = true;
+      return map;
+    }
+    var TAIL_TIME_TOKENS = makeLookup([
+      'time', 'times', 'timestamp', 'timestamps', 'ts',
+      'date', 'dates', 'datetime', 'epoch', 'unix', 'unixtime',
+      'ctime', 'mtime', 'atime', 'birthtime', 'gmt', 'utc',
+      'iat', 'exp', 'nbf', 'deadline', 'expires', 'expired', 'expiry', 'expiration',
+      'birthday', 'birthdate',
+      'created', 'updated', 'modified', 'published', 'deleted',
+      'createtime', 'updatetime', 'modifytime', 'deletetime', 'expiretime',
+      'starttime', 'endtime', 'publishtime', 'paytime', 'sendtime', 'logintime',
+      'addtime', 'edittime', 'regtime', 'lasttime', 'servertime', 'clienttime', 'eventtime',
+      'createdat', 'updatedat', 'deletedat', 'expiredat', 'startedat', 'endedat', 'publishedat', 'finishedat',
+      'createdate', 'updatedate', 'startdate', 'enddate', 'expiredate'
+    ]);
+    var TIME_UNIT_SUFFIXES = makeLookup([
+      's', 'sec', 'secs', 'second', 'seconds',
+      'ms', 'msec', 'millis', 'millisecond', 'milliseconds',
+      'utc', 'gmt', 'unix', 'epoch'
+    ]);
+
+    function countToolAction(action) {
+      if (!action || !window.ToolActions || isExampleInput) return;
+      if (String(getInput()).trim() === '') return;
+      ToolActions.count(action);
+    }
+
+    function hasTimeKeySemantics(key) {
+      if (!key) return false;
+      if (/[\u4e00-\u9fff]/.test(key)) {
+        if (CHINESE_NON_TIME_SUFFIX_RE.test(key)) return false;
+        if (CHINESE_TIME_RE.test(key)) return true;
+      }
+      var tokens = key
+        .replace(/([a-z])([A-Z])/g, '$1 $2')
+        .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+        .replace(/([a-zA-Z])(\d)/g, '$1 $2')
+        .replace(/(\d)([a-zA-Z])/g, '$1 $2')
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean);
+      if (!tokens.length) return false;
+      // Strip optional trailing numeric index or unit/timezone qualifier while keeping the core token.
+      while (tokens.length > 1 && (TIME_UNIT_SUFFIXES[tokens[tokens.length - 1]] || /^\d+$/.test(tokens[tokens.length - 1]))) {
+        tokens.pop();
+      }
+      var tail = tokens[tokens.length - 1];
+      if (TAIL_TIME_TOKENS[tail]) return true;
+      return tail === 'at' && tokens.length >= 2;
+    }
+
+    function getFieldKey(node) {
+      var prev = node && node.previousSibling;
+      if (!prev || prev.nodeType !== 3 || prev.nodeValue.trim() !== ':') return '';
+      var keyEl = prev.previousSibling;
+      if (!keyEl || !keyEl.classList || !keyEl.classList.contains('json_key')) return '';
+      var text = keyEl.textContent || '';
+      if (text.length >= 2 && text.charAt(0) === '"' && text.charAt(text.length - 1) === '"') {
+        text = text.slice(1, -1);
+      }
+      return text;
+    }
+
+    function parseSemanticTimestamp(node) {
+      var match = TS_VALUE_RE.exec(node.textContent);
+      if (!match) return null;
+      var key = getFieldKey(node);
+      if (!key && node.parentNode && node.parentNode.getAttribute && node.parentNode.getAttribute('data-type') === 'array') {
+        key = getFieldKey(node.parentNode);
+      }
+      if (!hasTimeKeySemantics(key)) return null;
+      var digits = match[1];
+      var num = Number(digits);
+      var unit = digits.length <= 10 ? 's' : 'ms';
+      if (unit === 's' ? (num < TS_SEC_MIN || num > TS_SEC_MAX) : (num < TS_MS_MIN || num > TS_MS_MAX)) {
+        return null;
+      }
+      return TimestampCore.parseTimestamp(digits, unit);
+    }
+
+    function linkTimestamps() {
+      $target.find('.json_number, .json_string').each(function () {
+        var timestamp = parseSemanticTimestamp(this);
+        if (!timestamp) return;
+        var link = document.createElement('a');
+        link.href = '/timestamp';
+        link.className = 'jt-time-link';
+        link.title = TimestampCore.formatDate(timestamp.ms, 'beijing') + ' 北京时间，点击转换';
+        link.textContent = this.textContent;
+        this.textContent = '';
+        this.appendChild(link);
+      });
+    }
 
     function setOutputMode(mode) {
       outputMode = mode;
@@ -41,6 +149,7 @@
     function resetOutput(input) {
       renderedInput = input;
       currentResult = null;
+      hasCopyableOutput = false;
       setOutputMode('');
     }
 
@@ -93,6 +202,8 @@
           ? LosslessJSON.stringify(LosslessJSON.parse(content)) : JSON.stringify(json);
         $target.html(new JSONFormat(content, 4).toString());
         currentResult = { json: json, compact: compact };
+        hasCopyableOutput = true;
+        if ($export.length && window.TimestampCore && /\d{9}/.test(content)) linkTimestamps();
       } catch (e) {
         showError(content, e);
       }
@@ -105,8 +216,10 @@
     var renderDebounced = debounce(renderCurrent, 200);
     var saveDebounced = debounce(save, 500);
     function onInput() {
+      isExampleInput = false;
       renderedInput = undefined;
       currentResult = null;
+      hasCopyableOutput = false;
       renderDebounced();
       saveDebounced();
     }
@@ -117,6 +230,26 @@
       return currentResult;
     }
 
+    $target.on('click', '.jt-time-link', function (e) {
+      if (getInput() !== renderedInput) {
+        e.preventDefault();
+        renderCurrent();
+        return;
+      }
+      save();
+      if (window.ToolActions) ToolActions.transfer(e, this.textContent.replace(/"/g, ''), false);
+    });
+
+    $export.on('click', function (e) {
+      var result = getCurrentResult();
+      if (!result) { e.preventDefault(); return; }
+      if (!window.ToolActions) return;
+      var raw = getInput();
+      var source = raw.trim().charAt(0) === '<' ? result.compact : raw;
+      if (!isExampleInput) save();
+      ToolActions.transfer(e, source, isExampleInput);
+    });
+
     // ---- 现有按钮：复刻原行为 ----
     $('.zip').on('click', function (e) {
       e && e.preventDefault();
@@ -125,6 +258,7 @@
       if (outputMode === 'zip') { render(); return; }
       $target.text(result.compact);
       setOutputMode('zip');
+      countToolAction('json_zip');
     });
 
     $('.xml').on('click', function (e) {
@@ -136,17 +270,22 @@
         var xml = $.json2xml(result.json);
         $target.html('<textarea style="width:100%;height:100%;border:0;resize:none;">' + esc(xml) + '</textarea>');
         setOutputMode('xml');
+        countToolAction('json_xml');
       } catch (e2) { if (window.toastr) toastr.error('转换失败'); }
     });
 
     if (typeof ClipboardJS !== 'undefined') {
       $('.copy').on('click', renderCurrent);
       var clipboard = new ClipboardJS('.copy');
-      clipboard.on('success', function (e) { if (window.toastr) { toastr.options.timeOut = 30; toastr.success('已复制'); } e.clearSelection(); });
+      clipboard.on('success', function (e) {
+        if (hasCopyableOutput) countToolAction('json_copy');
+        if (window.toastr) { toastr.options.timeOut = 30; toastr.success('已复制'); }
+        e.clearSelection();
+      });
       clipboard.on('error', function () { if (window.toastr) { toastr.options.timeOut = 30; toastr.error('复制失败'); } });
     }
 
-    $('.clear').on('click', function (e) { e && e.preventDefault(); setInput(''); render(); save(); });
+    $('.clear').on('click', function (e) { e && e.preventDefault(); isExampleInput = false; setInput(''); render(); save(); });
 
     // ---- 新增：文本转换按钮 ----
     function getInput() { return $src.val(); }
@@ -156,6 +295,7 @@
       resetOutput(getInput());
       $target.html('<textarea readonly style="width:100%;height:100%;border:0;resize:none;outline:none;font-family:monospace;"></textarea>');
       $target.find('textarea').val(text);
+      hasCopyableOutput = String(text).trim() !== '';
     }
     function isJSON(t) {
       t = String(t).trim(); if (t === '') return false;
@@ -163,12 +303,16 @@
     }
     // 统一转换：改写输入并保持右侧"美化"——结果是合法 JSON 则渲染美化树，否则满铺文本框展示，绝不塌缩；
     // 失败时给出中文 + 行列定位的提示（如 jsonrepair 遇到有歧义、无法安全修复的损坏）
-    function transform(fn, label) {
+    function transform(fn, label, action) {
       try {
-        var out = fn(getInput());
-        setInput(out); save();
+        var raw = getInput();
+        var shouldCount = Boolean(action && window.ToolActions && !isExampleInput && String(raw).trim() !== '');
+        var out = fn(raw);
+        setInput(out);
+        if (!isExampleInput) save();
         if (String(out).trim() === '' || isJSON(out)) render();
         else showRaw(out);
+        if (shouldCount) ToolActions.count(action);
       } catch (e) {
         var info = (Core && Core.analyzeError) ? Core.analyzeError(getInput(), e) : { raw: (e && e.message) || e };
         var loc = info.line != null ? ('（第 ' + info.line + ' 行' + (info.col != null ? ' 第 ' + info.col + ' 列' : '') + '附近）') : '';
@@ -178,11 +322,11 @@
     }
 
     if (Core) {
-      $('.repair').on('click', function (e) { e && e.preventDefault(); transform(function (t) { return Core.repairJSON(t); }, '修复'); });
-      $('.unescape').on('click', function (e) { e && e.preventDefault(); transform(function (t) { return Core.unescapeJSONString(t); }, '去转义'); });
-      $('.escape').on('click', function (e) { e && e.preventDefault(); transform(function (t) { return Core.escapeJSONString(t); }, '转义'); });
-      $('.uni-decode').on('click', function (e) { e && e.preventDefault(); transform(function (t) { return Core.unicodeDecode(t); }, 'Unicode 解码'); });
-      $('.uni-encode').on('click', function (e) { e && e.preventDefault(); transform(function (t) { return Core.unicodeEncode(t); }, 'Unicode 编码'); });
+      $('.repair').on('click', function (e) { e && e.preventDefault(); transform(function (t) { return Core.repairJSON(t); }, '修复', 'json_repair'); });
+      $('.unescape').on('click', function (e) { e && e.preventDefault(); transform(function (t) { return Core.unescapeJSONString(t); }, '去转义', 'json_unescape'); });
+      $('.escape').on('click', function (e) { e && e.preventDefault(); transform(function (t) { return Core.escapeJSONString(t); }, '转义', 'json_escape'); });
+      $('.uni-decode').on('click', function (e) { e && e.preventDefault(); transform(function (t) { return Core.unicodeDecode(t); }, 'Unicode 解码', 'json_uni_decode'); });
+      $('.uni-encode').on('click', function (e) { e && e.preventDefault(); transform(function (t) { return Core.unicodeEncode(t); }, 'Unicode 编码', 'json_uni_encode'); });
     }
 
     // ---- 新增：输出区文本搜索 + 高亮 ----
@@ -245,6 +389,7 @@
 
     // ---- 初始化 ----
     restore();
+    isExampleInput = (getInput() === $src[0].defaultValue);
     render();                               // 立即渲染一次（恢复内容或默认示例）
     $src.on('input', onInput);              // input 比 keyup 更全（覆盖粘贴/剪切）
   });
